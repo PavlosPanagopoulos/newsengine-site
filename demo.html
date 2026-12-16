@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo · newsengine</title>
+<meta name="description" content="Ειδησεογραφικά site, φορείς και αποφάσεις του Δημοσίου σε μία ροή. Άρθρο στο ύφος σας με ένα «Γράψε». Εσείς εγκρίνετε.">
+<link rel="canonical" href="https://newsengine.gr/demo.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="newsengine">
+<meta property="og:title" content="Demo · newsengine">
+<meta property="og:description" content="Ειδησεογραφικά site, φορείς και αποφάσεις του Δημοσίου σε μία ροή. Άρθρο στο ύφος σας με ένα «Γράψε». Εσείς εγκρίνετε.">
+<meta property="og:url" content="https://newsengine.gr/demo.html">
+<meta property="og:image" content="https://newsengine.gr/share.jpg">
+<meta property="og:locale" content="el_GR">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css?v=7">
+<style>
+.page{min-height:100vh;display:flex;flex-direction:column}
+.main{flex:1;position:relative;isolation:isolate;overflow:hidden;padding:104px 0 112px}
+.main .g1{width:700px;height:700px;right:-16%;top:-40%;background:radial-gradient(circle,rgba(194,31,52,.16),transparent 66%);animation:drift 20s ease-in-out infinite alternate}
+.main .g2{width:520px;height:520px;left:-14%;bottom:-40%;background:radial-gradient(circle,rgba(183,134,42,.18),transparent 66%);animation:drift 26s ease-in-out infinite alternate-reverse}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start}
+.grid>*{min-width:0}
+.main h1{font-size:clamp(44px,5.6vw,80px);line-height:1;margin-top:14px}
+.main h1 em{font-style:normal;font-weight:600;color:#C21F34}
+.main .lede{font-size:19px;color:#4A4D55;max-width:26em;margin-top:24px}
+.steps{display:grid;gap:18px;margin-top:40px}
+.steps div{display:grid;grid-template-columns:34px 1fr;gap:14px;font-size:16px;color:#4A4D55;align-items:start}
+.steps div i{width:30px;height:30px;border-radius:50%;border:1px solid #DDD6C9;display:grid;place-items:center;font:500 12px/1 'IBM Plex Sans',system-ui,sans-serif;color:#15171C;font-style:normal;background:#FCFAF6}
+.steps b{color:#15171C;font-weight:600}
+@media (max-width:980px){.grid{grid-template-columns:1fr;gap:40px}.main{padding:64px 0 80px}}
+</style>
+</head>
+<body>
+<div id="progress" aria-hidden="true"></div>
+<div class="page">
+<header class="nav">
+  <div class="wrap">
+    <a class="mark" href="index.html" aria-label="newsengine, αρχική"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#15171C"/><rect x="8" y="9" width="12" height="3" rx="1.5" fill="#F6F3EC"/><rect x="8" y="15" width="16" height="3" rx="1.5" fill="#F6F3EC"/><rect x="8" y="21" width="10" height="3" rx="1.5" fill="#F6F3EC"/><circle cx="24.5" cy="10.5" r="2.5" fill="#C21F34"/></svg><b>newsengine</b></a>
+    <nav class="links" aria-label="Ενότητες"><a href="index.html#how">Πώς δουλεύει</a><a href="demo.html" class="on">Demo</a><a href="https://app.newsengine.gr/login">Είσοδος</a></nav>
+    <a class="btn" href="index.html">Αρχική</a>
+  </div>
+</header>
+
+<section class="main">
+  <div class="glow g1" aria-hidden="true"></div>
+  <div class="glow g2" aria-hidden="true"></div>
+  <div class="wrap grid">
+    <div>
+      <span class="eyebrow a1">Demo 30 λεπτών</span>
+      <h1 class="a2">Ζητήστε <em>demo.</em></h1>
+      <p class="lede a3">Μισή ώρα online. Βάζουμε ζωντανά τις δικές σας πηγές και βλέπετε τι θα είχατε στα χέρια σας σήμερα το πρωί.</p>
+      <div class="steps a3">
+        <div><i>1</i><span><b>Demo.</b> Online, με τις δικές σας πηγές.</span></div>
+        <div><i>2</i><span><b>Στήσιμο.</b> Το site σας έτοιμο σε μία μέρα.</span></div>
+        <div><i>3</i><span><b>Συνδρομή.</b> Μόνο αν σας φέρνει θέματα.</span></div>
+      </div>
+    </div>
+    <form class="lead card a6" name="demo-request" method="POST" action="https://app.newsengine.gr/demo-request" novalidate>
+      <input type="hidden" name="page" value="demo">
+      <p class="hp" aria-hidden="true"><label>Αφήστε το κενό <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+      <div class="two">
+        <div class="field"><label for="f-name">Ονοματεπώνυμο</label><input id="f-name" name="name" autocomplete="name" required></div>
+        <div class="field"><label for="f-role">Ρόλος</label><select id="f-role" name="role"><option>Εκδότης</option><option>Αρχισυντάκτης</option><option>Δημοσιογράφος</option><option>Άλλο</option></select></div>
+      </div>
+      <div class="two">
+        <div class="field"><label for="f-site">Site</label><input id="f-site" name="site" required></div>
+        <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+      </div>
+      <div class="field"><label for="f-msg">Τι δεν θέλετε να χάνετε;</label><textarea id="f-msg" name="msg" rows="3"></textarea></div>
+      <button class="btn primary" type="submit">Ζητήστε demo</button>
+      <div class="ok" role="status">Ευχαριστούμε. Θα σας γράψουμε μέσα στη μέρα για να κλείσουμε ώρα.</div>
+      <div class="err" role="alert">Δεν στάλθηκε. Δοκιμάστε ξανά σε λίγο.</div>
+      <p class="fine">Χωρίς δέσμευση. Τα στοιχεία σας χρησιμοποιούνται μόνο για να σας απαντήσουμε.</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 newsengine</span>
+    <span style="display:flex;gap:18px;flex-wrap:wrap"><a href="index.html">Αρχική</a><a href="https://app.newsengine.gr/login">Είσοδος</a><a href="https://app.newsengine.gr/privacy">Απόρρητο</a><a href="https://app.newsengine.gr/terms">Όροι</a></span>
+  </div>
+</footer>
+</div>
+<script src="desk.js?v=12"></script>
+<script src="motion.js?v=6"></script>
+</body>
+</html>

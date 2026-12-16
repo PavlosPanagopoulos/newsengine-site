@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>newsengine · Το newsroom σας, πιο γρήγορο</title>
+<meta name="description" content="Όλες οι πηγές σας σε μία ροή. Η είδηση γίνεται άρθρο με ένα κλικ, η έρευνα έρχεται έτοιμη, το έκτακτο σας βρίσκει πρώτους. Οι δημοσιογράφοι σας κάνουν πρωτότυπη δημοσιογραφία.">
+<link rel="canonical" href="https://newsengine.gr/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="newsengine">
+<meta property="og:title" content="newsengine · Το newsroom σας, πιο γρήγορο">
+<meta property="og:description" content="Όλες οι πηγές σας σε μία ροή. Η είδηση γίνεται άρθρο με ένα κλικ. Οι δημοσιογράφοι σας κάνουν πρωτότυπη δημοσιογραφία.">
+<meta property="og:url" content="https://newsengine.gr/">
+<meta property="og:image" content="https://newsengine.gr/share.jpg">
+<meta property="og:locale" content="el_GR">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/ibm-plex-sans-greek.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css?v=8">
+<link rel="stylesheet" href="more.css?v=15">
+</head>
+<body>
+<div id="progress" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="mark" href="#top" aria-label="newsengine, αρχή της σελίδας"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#15171C"/><rect x="8" y="9" width="12" height="3" rx="1.5" fill="#F6F3EC"/><rect x="8" y="15" width="16" height="3" rx="1.5" fill="#F6F3EC"/><rect x="8" y="21" width="10" height="3" rx="1.5" fill="#F6F3EC"/><circle cx="24.5" cy="10.5" r="2.5" fill="#C21F34"/></svg><b>newsengine</b></a>
+    <nav class="links" aria-label="Ενότητες">
+      <a href="#proi">Πώς δουλεύει</a>
+      <a href="#erevna">Έρευνα</a>
+      <a href="#radar">Ραντάρ</a>
+      <a href="#ektakta">Έκτακτα</a>
+      <a href="#ola">Όλα</a>
+      <a href="https://app.newsengine.gr/login">Είσοδος</a>
+    </nav>
+    <a class="btn primary" href="demo.html">Ζητήστε demo</a>
+  </div>
+</header>
+
+<section class="hero dark" id="top">
+  <div class="glow g1" aria-hidden="true"></div>
+  <div class="glow g2" aria-hidden="true"></div>
+  <div class="grid-lines" aria-hidden="true"></div>
+  <div class="wrap hero-stack">
+    <div class="hero-top">
+      <div>
+      <div class="a1" style="margin-bottom:28px"><span class="live"><i></i>Σε λειτουργία τώρα</span></div>
+      <h1><span data-split>Το newsroom σας,</span> <span class="rot a3" aria-live="polite"><span class="on">πιο γρήγορο.</span><span>πιο έξυπνο.</span><span>πάντα πρώτο.</span><span>χωρίς τρεχάλα.</span></span></h1>
+      </div>
+      <div>
+      <p class="lede a3">Όλες οι πηγές σας σε μία ροή. Η είδηση γίνεται άρθρο με ένα κλικ, η έρευνα έρχεται έτοιμη, το έκτακτο σας βρίσκει πρώτους. Οι δημοσιογράφοι σας κάνουν πρωτότυπη δημοσιογραφία.</p>
+      <div class="ctas a4">
+        <a class="btn primary" href="demo.html">Ζητήστε demo</a>
+        <a class="btn" href="#xoris">Δείτε τη διαφορά</a>
+      </div>
+      </div>
+    </div>
+    <div class="a6">
+      <div class="app" id="desk" aria-label="Δείγμα της οθόνης του επιμελητή">
+        <aside class="app-nav">
+          <div class="app-logo"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#22252B"/><rect x="8" y="9" width="12" height="3" rx="1.5" fill="#F6F3EC"/><rect x="8" y="15" width="16" height="3" rx="1.5" fill="#F6F3EC"/><rect x="8" y="21" width="10" height="3" rx="1.5" fill="#F6F3EC"/><circle cx="24.5" cy="10.5" r="2.5" fill="#E8566A"/></svg><span>newsengine<small>το-site-σας.gr</small></span></div>
+          <small class="app-grp">Η δουλειά</small>
+          <div role="tablist" aria-label="Οθόνες" class="app-menu">
+            <button type="button" role="tab" data-tab="drafts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>Προσχέδια<span class="n" id="n-drafts"></span></button>
+            <button type="button" role="tab" data-tab="feed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 11h16M4 16h10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>Ροή</button>
+            <button type="button" role="tab" data-tab="radar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 12l5-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>Ραντάρ</button>
+            <button type="button" role="tab" data-tab="research"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v4M6 3v18h6M14 3v4h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="16.5" cy="16.5" r="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M19 19l2 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>Έρευνες</button>
+            <span class="app-static" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>Πηγές</span>
+            <button type="button" role="tab" data-tab="breaking"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3L5 14h6l-1 7 8-11h-6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>Έκτακτα</button>
+            <span class="app-static" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></svg>Κάδος</span>
+          </div>
+          <small class="app-grp">Παρακολούθηση</small>
+          <div class="app-menu off"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>Πρόσωπα</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3L7 21M17 3l-2 18M4 9h16M3 15h16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>Λέξεις-κλειδιά</span></div>
+          <div class="app-foot" aria-hidden="true">
+            <span class="app-static"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>Ρυθμίσεις</span>
+            <div class="app-me"><i>ΜΠ</i><span>Μαρία Παππά</span></div>
+          </div>
+        </aside>
+        <div class="app-main">
+          <div class="app-head" id="app-head"></div>
+          <div id="panel"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="strip dark">
+  <div class="wrap">
+    <span class="strip-tag"><i aria-hidden="true"></i>Κάθε πηγή</span>
+    <div class="mq"><ul>
+      <li>Ειδησεογραφικά site</li><li>Portals</li><li>Ενότητες site</li><li>RSS</li><li>Δήμοι</li><li>Περιφέρειες</li><li>Υπουργεία</li><li>Πανεπιστήμια</li><li>Νοσοκομεία</li><li>ΔΕΥΑ</li><li>Διαύγεια</li><li>Δελτία τύπου</li>
+      <li aria-hidden="true">Ειδησεογραφικά site</li><li aria-hidden="true">Portals</li><li aria-hidden="true">Ενότητες site</li><li aria-hidden="true">RSS</li><li aria-hidden="true">Δήμοι</li><li aria-hidden="true">Περιφέρειες</li><li aria-hidden="true">Υπουργεία</li><li aria-hidden="true">Πανεπιστήμια</li><li aria-hidden="true">Νοσοκομεία</li><li aria-hidden="true">ΔΕΥΑ</li><li aria-hidden="true">Διαύγεια</li><li aria-hidden="true">Δελτία τύπου</li>
+    </ul></div>
+  </div>
+</div>
+
+<section class="sec ba" id="xoris">
+  <div class="wrap wide ba-grid">
+    <div class="rv">
+      <span class="eyebrow">Πριν και μετά</span>
+      <h2 class="h2" style="margin-top:14px">Τέλος στις <em class="red">είκοσι ανοιχτές καρτέλες.</em></h2>
+      <p class="ba-p">Κάθε πρωί η σύνταξη ανοίγει site, σελίδες δήμων, τη Διαύγεια, τους ανταγωνιστές. Αντιγράφει, ξαναγράφει, ψάχνει τίτλο. Με το newsengine όλα έρχονται σε μία ροή, το άρθρο γράφεται με ένα κλικ και πηγαίνει κατευθείαν στο WordPress.</p>
+      <div class="ba-switch" role="group" aria-label="Πριν και μετά">
+        <button type="button" data-ba="off" aria-pressed="true">Χωρίς newsengine</button>
+        <button type="button" data-ba="on" aria-pressed="false">Με newsengine</button>
+        <span class="ba-knob" aria-hidden="true"></span>
+        <svg class="ba-cue" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8-6.2 1.6L9.6 19z" fill="#FFF" stroke="#15171C" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      </div>
+    </div>
+    <div class="ba-stage rv" id="ba-stage" aria-hidden="true">
+      <div class="ba-panel"><b>Ροή</b><small>μία λίστα, όλες οι πηγές</small></div>
+      <div class="ba-chip" style="--cx:6%;--cy:8%;--cr:-8deg;--i:0"><span>Δήμος</span>Διακοπή νερού την Πέμπτη</div>
+      <div class="ba-chip" style="--cx:52%;--cy:4%;--cr:6deg;--i:1"><span>Διαύγεια</span>Ανάθεση μελέτης κολυμβητηρίου</div>
+      <div class="ba-chip" style="--cx:30%;--cy:22%;--cr:-3deg;--i:2"><span>Ανταγωνιστής</span>Κλειστή η εθνική οδός</div>
+      <div class="ba-chip" style="--cx:62%;--cy:30%;--cr:9deg;--i:3"><span>Περιφέρεια</span>Αιτήσεις για νέους αγρότες</div>
+      <div class="ba-chip" style="--cx:4%;--cy:40%;--cr:5deg;--i:4"><span>Πυροσβεστική</span>Φωτιά σε χορτολιβαδική έκταση</div>
+      <div class="ba-chip" style="--cx:40%;--cy:50%;--cr:-10deg;--i:5"><span>Δελτίο τύπου</span>Νέος διοικητής στο νοσοκομείο</div>
+      <div class="ba-chip" style="--cx:12%;--cy:66%;--cr:-6deg;--i:6"><span>Πανεπιστήμιο</span>Νέο μεταπτυχιακό</div>
+      <div class="ba-chip" style="--cx:56%;--cy:68%;--cr:7deg;--i:7"><span>Ανταγωνιστής</span>Αλλαγές στα δρομολόγια</div>
+      <div class="ba-mess m1">Ctrl+C</div><div class="ba-mess m2">Ctrl+V</div><div class="ba-mess m3">τίτλος;</div><div class="ba-mess m4">F5</div>
+      <div class="ba-write"><i></i>Γράψε</div>
+      <div class="bf">
+        <div class="bf-feed">
+          <div class="bf-h"><b>Ροή</b><small>όλες οι πηγές</small></div>
+          <div class="bf-row r1"><span class="bf-src">Δήμος</span><span class="bf-t">Διακοπή νερού την Πέμπτη</span><span class="bf-pen"><i></i></span><span class="bf-busy"><i></i>γράφεται</span></div>
+          <div class="bf-row"><span class="bf-src">Διαύγεια</span><span class="bf-t">Ανάθεση μελέτης κολυμβητηρίου</span><span class="bf-pen"><i></i></span></div>
+          <div class="bf-row"><span class="bf-src">Πυροσβεστική</span><span class="bf-t">Φωτιά σε χορτολιβαδική έκταση</span><span class="bf-pen"><i></i></span></div>
+          <div class="bf-row"><span class="bf-src">Περιφέρεια</span><span class="bf-t">Αιτήσεις για νέους αγρότες</span><span class="bf-pen"><i></i></span></div>
+        </div>
+        <div class="bf-draft">
+          <small class="bf-k">Προσχέδιο</small>
+          <b class="bf-title">Χωρίς νερό την Πέμπτη τρεις γειτονιές</b>
+          <span class="bf-line" style="--w:97%;--d:0"></span><span class="bf-line" style="--w:92%;--d:1"></span><span class="bf-line" style="--w:95%;--d:2"></span><span class="bf-line" style="--w:88%;--d:3"></span><span class="bf-line" style="--w:94%;--d:4"></span><span class="bf-line" style="--w:62%;--d:5"></span>
+          <div class="bf-tags"><span>ύδρευση</span><span>δήμος</span></div>
+          <span class="bf-ok">Έγκριση</span>
+        </div>
+        <div class="bf-wp">
+          <div class="bf-wp-bar">WordPress</div>
+          <div class="bf-wp-side"><i></i><i class="on"></i><i></i><i></i><i></i></div>
+          <div class="bf-wp-main">
+            <b>Άρθρα</b>
+            <div class="bf-wp-row new"><span>Χωρίς νερό την Πέμπτη τρεις γειτονιές</span><em>Πρόχειρο</em></div>
+            <div class="bf-wp-row"><span>Νέο μεταπτυχιακό στο Πανεπιστήμιο</span><em class="pub">Δημοσιευμένο</em></div>
+            <div class="bf-wp-row"><span>Αλλαγές στα δρομολόγια</span><em class="pub">Δημοσιευμένο</em></div>
+          </div>
+        </div>
+        <div class="bf-toast"><i></i>Στάλθηκε στο WordPress</div>
+        <svg class="bf-cur" viewBox="0 0 24 24"><path d="M5 3l14 8-6.2 1.6L9.6 19z" fill="#FFF" stroke="#15171C" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="kinetic dark" aria-hidden="true">
+  <div class="k-row" data-dir="1"><span>Παρακολουθεί</span><span class="o">Γράφει</span><span>Ερευνά</span><span class="o">Ειδοποιεί</span><span>Προτείνει</span><span class="o">Ελέγχει</span><span>Παρακολουθεί</span><span class="o">Γράφει</span><span>Ερευνά</span><span class="o">Ειδοποιεί</span></div>
+  <div class="k-row" data-dir="-1"><span class="o">Ροή</span><span>Γράψε</span><span class="o">Έρευνα</span><span>Ραντάρ</span><span class="o">Έκτακτα</span><span>Βοηθός</span><span class="o">Ροή</span><span>Γράψε</span><span class="o">Έρευνα</span><span>Ραντάρ</span></div>
+</div>
+
+<section class="sec morning" id="proi">
+  <div class="wrap wide m-grid">
+    <div class="m-side">
+      <span class="eyebrow">Πώς δουλεύει</span>
+      <h2 class="h2" style="margin-top:14px">Ένα πρωινό <em class="red">στη σύνταξη.</em></h2>
+      <div class="m-clock" aria-hidden="true"><span class="m-d" id="m-h">07</span><span class="m-colon">:</span><span class="m-d" id="m-m">58</span></div>
+      <div class="m-bar" aria-hidden="true"><i id="m-fill"></i></div>
+    </div>
+    <ol class="m-steps">
+      <li data-time="07:58"><span class="m-t">07:58</span><h3>Η ροή είναι ήδη γεμάτη.</h3><p>Ό,τι βγήκε τη νύχτα από τις πηγές σας, σε μία λίστα. Κανένα site για άνοιγμα, καμία επιπλέον αναζήτηση, κανένα F5 (refresh).</p></li>
+      <li data-time="08:03"><span class="m-t">08:03</span><h3>Ο Βοηθός λέει τι να γράψετε.</h3><p>Τα θέματα της ημέρας, με τον λόγο που αξίζουν. Σαν πρωινή σύσκεψη, χωρίς τη σύσκεψη.</p></li>
+      <li data-time="08:05"><span class="m-t">08:05</span><h3>Το πρώτο άρθρο είναι έτοιμο.</h3><p>Ένα «Γράψε» και το άρθρο περιμένει έλεγχο, στο ύφος σας. Ο δημοσιογράφος διορθώνει, δεν ξεκινά από λευκή σελίδα.</p></li>
+      <li data-time="09:30"><span class="m-t">09:30</span><h3>Το Ραντάρ βρίσκει το κενό.</h3><p>Το έγραψαν οι άλλοι, εσείς όχι. Ένα κλικ, και δεν σας λείπει πια.</p></li>
+      <li data-time="10:41"><span class="m-t">10:41</span><h3>Έκτακτο. Είστε πρώτοι.</h3><p>Pop-up στην οθόνη, με το πόσοι το επιβεβαιώνουν. Το άρθρο ξεκινά πριν ανοίξουν οι άλλοι την καρτέλα.</p></li>
+      <li data-time="12:15"><span class="m-t">12:15</span><h3>Η ιστορία που δεν έχει κανείς.</h3><p>Η «Έρευνα» φέρνει τη νέα πλευρά και τις πηγές της.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:40px">
+  <div class="wrap wide">
+    <div class="feat" id="roi">
+      <div class="rv">
+        <span class="eyebrow">Ροή</span>
+        <h2 style="margin-top:12px">Οι ειδήσεις έρχονται <em>σε εσάς.</em></h2>
+        <p>Site, δήμοι, φορείς, Διαύγεια, δελτία τύπου: ό,τι δημοσιεύουν οι πηγές σας εμφανίζεται εδώ, τη στιγμή που βγαίνει. Τέλος στο κυνήγι.</p>
+        <ul class="ticks"><li>Ό,τι σας ενδιαφέρει ξεχωρίζει μόνο του</li><li>Ειδοποίηση στον browser για τα δικά σας θέματα</li><li>«Γράψε» ή «Έρευνα» πάνω σε κάθε είδηση</li></ul>
+      </div>
+      <div class="frame rv in-tilt fs-frame">
+        <div class="fs" id="fs" aria-hidden="true">
+          <div class="fs-top"><span><small>37 πηγές</small><b>Ροή</b></span><em class="fs-live"><i></i>τώρα</em></div>
+          <div class="fs-body">
+            <div class="fs-srcs">
+              <small>Οι πηγές σας</small>
+              <span data-s="0">Site</span><span data-s="1">Δήμοι</span><span data-s="2">Φορείς</span><span data-s="3">Διαύγεια</span><span data-s="4">Δελτία τύπου</span>
+            </div>
+            <div class="fs-list" id="fs-list"></div>
+          </div>
+          <div class="fs-toast"><small><i></i>newsengine · τώρα</small><b>Λέξη-κλειδί: Τύρναβος</b><span>Φωτιά σε χορτολιβαδική έκταση κοντά στον Τύρναβο</span></div>
+          <i class="fs-pkt"></i>
+          <svg class="fs-cur" viewBox="0 0 24 24"><path d="M5 3l14 8-6.2 1.6L9.6 19z" fill="#FFF" stroke="#15171C" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="feat flip" id="arthro">
+      <div class="rv">
+        <span class="eyebrow">Γράψε</span>
+        <h2 style="margin-top:12px">Από την είδηση στο άρθρο, <em>σε ένα λεπτό.</em></h2>
+        <p>Πατάτε «Γράψε» και παίρνετε ολόκληρο άρθρο στο ύφος του site σας: τίτλο για Google, lead, κείμενο, ετικέτες. Ο δημοσιογράφος ελέγχει και εγκρίνει. Δεν ξεκινά από λευκή σελίδα.</p>
+        <ul class="ticks"><li>Ό,τι δεν βρέθηκε στην πηγή ειδοποιεί άνθρωπο</li><li>Εναλλακτικοί τίτλοι με ένα κλικ</li><li>«Ξαναγράψε» με το ύφος που θέλετε</li></ul>
+      </div>
+      <div class="frame rv in-clip st-frame">
+        <div class="ds" id="ds" aria-hidden="true">
+          <div class="ds-top"><span><small>Ειδησεογραφικό site · 09:38</small><b>Προσχέδιο</b></span><em class="ds-st"><i></i><span class="w">γράφεται…</span><span class="r">για έλεγχο</span><span class="ok">στο WordPress</span></em></div>
+          <div class="ds-body">
+            <div class="ds-wait"><i></i>Γράφεται στο ύφος του site σας…</div>
+            <h5 class="ds-t" id="ds-title">Φωτιά κοντά στον Τύρναβο, 18 πυροσβέστες στο σημείο</h5>
+            <div class="ds-seo"><span>✓ τίτλος για Google</span><span>✓ η κύρια φράση στον τίτλο</span></div>
+            <div class="ds-alts"><small>Άλλοι τίτλοι</small><span class="alt a1">Τύρναβος: σε εξέλιξη φωτιά σε χορτολιβαδική έκταση</span><span class="alt a2" id="ds-alt">Φωτιά στον Τύρναβο, ισχυρές δυνάμεις της Πυροσβεστικής</span></div>
+            <p class="ds-lead">Σε εξέλιξη βρίσκεται από το πρωί φωτιά σε χορτολιβαδική έκταση κοντά στον Τύρναβο.</p>
+            <div class="ds-txt"><p class="v1">Στο σημείο επιχειρούν 18 πυροσβέστες με 6 οχήματα. <span class="flag">Ο δήμαρχος ζήτησε από τους κατοίκους να μείνουν μακριά.</span> Δεν απειλούνται σπίτια.</p><p class="v2">Επιχειρούν 18 πυροσβέστες με 6 οχήματα. Δεν απειλούνται σπίτια.</p><div class="ds-shim"><i></i><i></i></div></div>
+            <div class="ds-tags"><span>Τύρναβος</span><span>Πυρκαγιά</span><span>Πυροσβεστική</span></div>
+            <div class="ds-note"><i>!</i><span><b>Δεν βρέθηκε στην πηγή</b>Ο επιμελητής ειδοποιήθηκε να το ελέγξει.</span></div>
+          </div>
+          <div class="ds-bar"><span class="ds-tone"><small>Ύφος</small><span id="ds-tone"></span><i></i></span><span class="ds-re">Ξαναγράψε</span><span class="ds-go">Έγκριση<span class="wp">&nbsp;→ WordPress</span></span></div>
+          <svg class="st-cur" viewBox="0 0 24 24"><path d="M5 3l14 8-6.2 1.6L9.6 19z" fill="#FFF" stroke="#15171C" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec dark research" id="erevna">
+  <div class="beam" aria-hidden="true"></div>
+  <div class="wrap wide">
+    <div class="r-top">
+      <div class="rv">
+        <span class="eyebrow">Έρευνα</span>
+        <h2 class="h2" style="margin-top:14px">Μη γράφετε ό,τι γράφουν όλοι. <em>Βρείτε την άλλη πλευρά.</em></h2>
+      </div>
+      <p class="rv r-lede">Η «Έρευνα» ψάχνει στο ίντερνετ, βρίσκει την αρχική πηγή και σας δίνει πλευρές της ιστορίας που δεν έχει κανείς, με την πηγή δίπλα σε κάθε στοιχείο. Από εκεί, ένα κλικ για νέο άρθρο στο ύφος σας.</p>
+    </div>
+    <ol class="pipe rv" aria-label="Τα βήματα της έρευνας">
+      <li><span class="pipe-n">01</span><b>Διαβάζει</b><small>το δημοσίευμα και το υλικό σας</small></li>
+      <li><span class="pipe-n">02</span><b>Ψάχνει</b><small>την αρχική πηγή, πρώτα</small></li>
+      <li><span class="pipe-n">03</span><b>Βρίσκει νέες πλευρές</b><small>με την πηγή κάθε στοιχείου</small></li>
+      <li><span class="pipe-n">04</span><b>Γράφει</b><small>νέο άρθρο, προσχέδιο στο WordPress</small></li>
+    </ol>
+    <div class="frame rv in-grow r-frame st-frame">
+      <div class="rs" id="rs" aria-hidden="true">
+        <div class="rs-top"><span><small>Έρευνα</small><b>Φωτιά σε χορτολιβαδική έκταση κοντά στον Τύρναβο</b></span><em class="rs-ph"><i></i><span id="rs-ph">Διαβάζει</span></em></div>
+        <div class="rs-cols">
+          <div class="rs-col c1"><small class="rs-h"><b>01</b>Το δημοσίευμα</small>
+            <div class="rs-doc"><span class="rs-src">Ειδησεογραφικό site · 09:38</span><b>Φωτιά σε χορτολιβαδική έκταση κοντά στον Τύρναβο</b><i class="ln"></i><i class="ln"></i><i class="ln s"></i><i class="ln"></i><i class="ln s"></i><span class="rs-scan"></span></div>
+            <div class="rs-mat"><small>Το υλικό σας</small><span>3 άρθρα σας για τον Τύρναβο</span><span>Διαύγεια · Δήμος Τυρνάβου</span></div>
+          </div>
+          <div class="rs-col c2"><small class="rs-h"><b>02</b>Αναζήτηση στο ίντερνετ</small>
+            <div class="rs-q"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span id="rs-q"></span><i></i></div>
+            <div class="rs-res">
+              <div class="r r1"><em>Αρχική πηγή</em><b>Πυροσβεστική · Ανακοίνωση</b><span>Πυρκαγιά σε χορτολιβαδική έκταση στην περιοχή Τυρνάβου</span></div>
+              <div class="r r2"><b>ΕΜΥ · Πρόγνωση</b><span>Βοριάδες 6 μποφόρ ως το βράδυ</span></div>
+              <div class="r r3"><b>Διαύγεια · Δήμος Τυρνάβου</b><span>Μελέτη αντιπυρικής προστασίας 2026</span></div>
+            </div>
+          </div>
+          <div class="rs-col c3"><small class="rs-h"><b>03</b>Πλευρές που λείπουν</small>
+            <div class="rs-an a1"><b>Γιατί απλώνει γρήγορα: βοριάδες 6 μποφόρ ως το βράδυ</b><span class="cite">ΕΜΥ</span></div>
+            <div class="rs-an a2"><b>Η αντιπυρική μελέτη του δήμου για το 2026</b><span class="cite">Διαύγεια</span><span class="rs-new">Νέο άρθρο</span></div>
+            <div class="rs-an a3"><b>Τι ισχύει για τις καύσεις στα χωράφια</b><span class="cite">Πυροσβεστική</span></div>
+            <div class="rs-out"><small><b>04</b>Προσχέδιο στο WordPress ✓</small><b id="rs-out"></b></div>
+          </div>
+        </div>
+        <svg class="st-cur" viewBox="0 0 24 24"><path d="M5 3l14 8-6.2 1.6L9.6 19z" fill="#FFF" stroke="#15171C" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap wide">
+    <div class="feat" id="voithos">
+      <div class="rv">
+        <span class="eyebrow">Βοηθός</span>
+        <h2 style="margin-top:12px">Τι να γράψω <em>σήμερα;</em></h2>
+        <p>Ρωτάτε όπως θα ρωτούσατε τον αρχισυντάκτη. Ο Βοηθός κοιτά τη ροή, τον ανταγωνισμό και το αρχείο σας και προτείνει θέματα με λόγο. Ένα κλικ, και η έρευνα ξεκινά.</p>
+        <div class="chat-demo">
+          <button type="button" class="q">Τι να γράψω σήμερα;</button><button type="button" class="q">Τι λείπει από το site;</button><button type="button" class="q">Ποια θέματα μπορούν να αναπτυχθούν;</button>
+        </div>
+      </div>
+      <div class="frame rv in-side vs-frame">
+        <div class="vs" id="vs" aria-hidden="true">
+          <div class="vs-top"><b>Βοηθός</b><span class="vs-ask"><span class="vs-ask-t"></span></span></div>
+          <div class="vs-sc sc0">
+            <div class="vs-hub"><i></i></div>
+            <span class="vs-in" style="--i:0;--x:4%;--y:6%">Ροή</span><span class="vs-in" style="--i:1;--x:74%;--y:4%">Ραντάρ</span><span class="vs-in" style="--i:2;--x:2%;--y:62%">Διαύγεια</span><span class="vs-in" style="--i:3;--x:72%;--y:70%">Το αρχείο σας</span><span class="vs-in" style="--i:4;--x:38%;--y:84%">Λέξεις-κλειδιά</span>
+            <div class="vs-cards">
+              <div class="vs-card" style="--i:0"><small class="vs-from f-feed">Ροή</small><b>Διακοπή νερού την Πέμπτη</b><span>3 πηγές, κανένα άρθρο σας</span><em class="vs-go"><span class="a">Έρευνα</span><span class="b">Ξεκίνησε ✓</span></em></div>
+              <div class="vs-card" style="--i:1"><small class="vs-from f-radar">Ραντάρ</small><b>Νέος διοικητής στο νοσοκομείο</b><span>Το έχουν ήδη 2 site</span><em class="vs-go"><span class="a">Έρευνα</span><span class="b">Ξεκίνησε ✓</span></em></div>
+              <div class="vs-card" style="--i:2"><small class="vs-from f-di">Διαύγεια</small><b>412.000 € για τον επαρχιακό δρόμο</b><span>Απόφαση χθες, κανείς δεν το έγραψε</span><em class="vs-go"><span class="a">Έρευνα</span><span class="b">Ξεκίνησε ✓</span></em></div>
+            </div>
+          </div>
+          <div class="vs-sc sc1">
+            <div class="vs-col them"><small>Ανταγωνισμός</small>
+              <div class="vs-h has">Κλειστή η εθνική οδός</div>
+              <div class="vs-h miss miss1">Αιτήσεις για νέους αγρότες<em>λείπει</em><span class="vs-pen"><i></i></span></div>
+              <div class="vs-h has">Φωτιά σε χορτολιβαδική έκταση</div>
+              <div class="vs-h miss">Αλλαγές στα δρομολόγια<em>λείπει</em><span class="vs-pen"><i></i></span></div>
+            </div>
+            <div class="vs-col you"><small>Το site σας</small>
+              <div class="vs-h">Κλειστή η εθνική οδός</div>
+              <div class="vs-h">Φωτιά σε χορτολιβαδική έκταση</div>
+              <div class="vs-h ghost">Αιτήσεις για νέους αγρότες<em><i></i>γράφεται</em></div>
+            </div>
+            <div class="vs-scan"></div>
+            <div class="vs-gap">Λείπουν 2</div>
+          </div>
+          <div class="vs-sc sc2">
+            <div class="vs-old"><small>Το άρθρο σας · πριν 3 μέρες</small><b>Κλειστή η εθνική οδός για εργασίες</b></div>
+            <div class="vs-link"><span class="vs-tag">νέο στοιχείο</span></div>
+            <div class="vs-new"><small>Διαύγεια · τώρα</small><b>Παράταση των εργασιών ως τον Μάιο</b></div>
+            <div class="vs-idea"><small>Μπορεί να αναπτυχθεί</small><b>Τι αλλάζει για τους οδηγούς ως τον Μάιο</b><em class="vs-go"><span class="a">Έρευνα</span><span class="b">Ξεκίνησε ✓</span></em>
+              <ol class="vs-steps"><li style="--i:0">Ψάχνει</li><li style="--i:1">Βρίσκει την πηγή</li><li style="--i:2">Νέα πλευρά</li></ol>
+            </div>
+          </div>
+          <svg class="vs-cur" viewBox="0 0 24 24"><path d="M5 3l14 8-6.2 1.6L9.6 19z" fill="#FFF" stroke="#15171C" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="feat flip" id="radar">
+      <div class="rv">
+        <span class="eyebrow">Ραντάρ</span>
+        <h2 style="margin-top:12px">Ό,τι έχουν οι άλλοι, <em>το έχετε κι εσείς.</em></h2>
+        <p>Βλέπετε τι γράφει ο ανταγωνισμός και τι λείπει από το site σας, πριν το προσέξει ο αναγνώστης. Το κενό γεμίζει με ένα «Γράψε», με δικά σας λόγια.</p>
+        <ul class="ticks"><li>Τα κενά σας, με μια ματιά</li><li>Μόνο τίτλοι, ποτέ οι φράσεις τους</li><li>«Γράψε» πάνω σε κάθε τίτλο</li></ul>
+      </div>
+      <div class="frame rv in-clip-r st-frame">
+        <div class="ra" id="ra" aria-hidden="true">
+          <div class="ra-top"><span><small>3 ανταγωνιστές · οι τελευταίες 48 ώρες</small><b>Ραντάρ</b></span><span class="ra-who"><i class="w0">Α</i><i class="w1">Β</i><i class="w2">Γ</i></span></div>
+          <div class="ra-body">
+            <div class="ra-gaps"><div class="ra-h"><span>Λείπουν από το site</span><b id="ra-n">0</b></div><div id="ra-gl"></div></div>
+            <div class="ra-list"><div class="ra-h"><span>Οι τίτλοι τους</span><em class="ra-scan-l">σύγκριση με το site σας</em></div><div id="ra-tl"></div><span class="ra-beam"></span></div>
+          </div>
+          <svg class="st-cur" viewBox="0 0 24 24"><path d="M5 3l14 8-6.2 1.6L9.6 19z" fill="#FFF" stroke="#15171C" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+    </div>
+    </div>
+
+    <div class="feat" id="ektakta">
+      <div class="rv">
+        <span class="eyebrow">Έκτακτα</span>
+        <h2 style="margin-top:12px">Το έκτακτο, <em>πρώτοι.</em></h2>
+        <p>Το newsengine παρακολουθεί Ελλάδα και εξωτερικό χωρίς διάλειμμα. Όταν κάτι σκάει, το βλέπετε σε ένα pop-up, με το πόσοι το επιβεβαιώνουν, πριν το δουν οι άλλοι.</p>
+        <div class="toast-demo" aria-hidden="true"><span class="dot"></span><b>Έκτακτο</b><span>Σεισμός ανοιχτά της Σκύρου, αισθητός στη Θεσσαλία</span><small>επιβεβαιώνεται από ανεξάρτητες πηγές</small></div>
+      </div>
+      <div class="frame rv hsf in-tilt">
+        <img src="ui/breaking.webp" width="2880" height="1800" alt="Η οθόνη «Έκτακτα»" loading="lazy" decoding="async">
+        <button type="button" class="hs" style="left:82.2%;top:6.3%" data-title="Pop-up" data-text="Ειδοποίηση στον browser μόνο για τα έκτακτα."><i></i></button>
+        <button type="button" class="hs" style="left:59.1%;top:23.1%" data-title="Φίλτρα" data-text="Επίπεδο, γλώσσα, είδος γεγονότος."><i></i></button>
+        <button type="button" class="hs" style="left:30.7%;top:31.2%" data-title="Έκτακτο ή πιθανό έκτακτο" data-text="Δύο επίπεδα, ώστε το pop-up να έρχεται μόνο όταν πρέπει."><i></i></button>
+        <button type="button" class="hs" style="left:35.7%;top:62.9%" data-title="Ανεξάρτητες πηγές" data-text="Πόσα διαφορετικά μέσα το μεταδίδουν. Τα αντίγραφα του ίδιου κειμένου μετρούν μία φορά."><i></i></button>
+        <button type="button" class="hs" style="left:30.3%;top:65.6%" data-title="Όλες οι αναφορές" data-text="Ανοίγει τη λίστα με όσους το έγραψαν."><i></i></button>
+        <span class="lens" aria-hidden="true"></span>
+        <div class="hs-card" hidden><b></b><p></p></div>
+        <button type="button" class="zoom" aria-label="Μεγέθυνση της οθόνης">⤢</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec bento-sec" id="ola" style="padding-top:0">
+  <div class="wrap wide">
+    <span class="eyebrow rv">Και ακόμα</span>
+    <h2 class="h2 rv" style="margin-top:14px">Λύνει τα χέρια <em class="red">της σύνταξης.</em></h2>
+    <div class="bento">
+      <article class="b-card b-wide rv" data-play="persons">
+        <div class="b-txt"><h3>Πρόσωπα</h3><p>Γράφετε ένα όνομα και ξέρετε τι γράφεται γι' αυτό, παντού, και με ποια διάθεση. Η αναφορά για τον πελάτη ή τη σύνταξη βγαίνει σε Excel και PDF.</p></div>
+        <div class="b-art persons" aria-hidden="true">
+          <div class="p-name"><span class="p-type" data-text="Ο δήμαρχός σας"></span><i class="caret"></i></div>
+          <div class="p-bars"><span class="pos" style="--w:38%"></span><span class="neu" style="--w:47%"></span><span class="neg" style="--w:15%"></span></div>
+          <div class="p-leg"><span class="pos">Θετικά</span><span class="neu">Ουδέτερα</span><span class="neg">Αρνητικά</span></div>
+        </div>
+      </article>
+      <article class="b-card rv" data-play="image">
+        <div class="b-art aiimg" aria-hidden="true"><div class="img"><span class="sun"></span><span class="hill h1"></span><span class="hill h2"></span><span class="scan"></span></div><span class="eu">AI GENERATED</span></div>
+        <div class="b-txt"><h3>Εικόνα AI</h3><p>Εικονογράφηση για το άρθρο σε δευτερόλεπτα, χωρίς ψάξιμο, με το σήμα AI της ΕΕ.</p></div>
+      </article>
+      <article class="b-card rv" data-play="social">
+        <div class="b-art social" aria-hidden="true"><div class="post"><span class="ln w90"></span><span class="ln w60"></span><span class="thumb"></span></div><span class="net fb">f</span><span class="net ig"><i></i></span></div>
+        <div class="b-txt"><h3>Facebook και Instagram</h3><p>Το άρθρο βγαίνει και στα social μόλις δημοσιευτεί, με το κείμενο που εγκρίνατε.</p></div>
+      </article>
+      <article class="b-card rv" data-play="paste">
+        <div class="b-art paste" aria-hidden="true"><div class="raw"><span></span><span></span><span></span><span></span></div><div class="out"><span class="t">Τίτλος</span><span class="l">Lead</span><span class="g">#ετικέτες</span></div></div>
+        <div class="b-txt"><h3>Δικό σας υλικό</h3><p>Δελτίο τύπου, σημειώσεις, ένα κείμενο; Επικολλήστε το και πάρτε άρθρο έτοιμο για έλεγχο.</p></div>
+      </article>
+      <article class="b-card rv" data-play="rewrite">
+        <div class="b-art rewrite" aria-hidden="true"><div class="tone">Ύφος: <span class="r-type" data-text="πιο τσουχτερό"></span><i class="caret"></i></div><div class="lines"><span></span><span></span><span></span></div></div>
+        <div class="b-txt"><h3>«Ξαναγράψε»</h3><p>Δεν σας κάθεται το ύφος; Γράψτε πώς το θέλετε, και ξαναγράφεται.</p></div>
+      </article>
+      <article class="b-card rv" data-play="wp">
+        <div class="b-art wp" aria-hidden="true"><span class="doc"></span><span class="arrow"></span><span class="wpw">W</span><span class="ok">Προσχέδιο</span></div>
+        <div class="b-txt"><h3>Κατευθείαν στο WordPress</h3><p>Από την έγκριση στο WordPress, με lead, ετικέτες και φωτογραφία. Χωρίς αντιγραφή-επικόλληση.</p></div>
+      </article>
+      <article class="b-card rv" data-play="safe">
+        <div class="b-art safe" aria-hidden="true"><span class="sh"></span><span class="row r1"></span><span class="row r2"></span><span class="row r3"></span></div>
+        <div class="b-txt"><h3>Μόνο για εσάς</h3><p>Ό,τι βλέπει και γράφει η σύνταξή σας, το βλέπει μόνο αυτή.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec dark statement">
+  <div class="ring" aria-hidden="true"></div>
+  <div class="sweep" aria-hidden="true"></div>
+  <div class="wrap">
+    <h2 class="rv read" data-split-scroll>Λιγότερο copy paste. <em>Περισσότερη δημοσιογραφία.</em></h2>
+    <p class="rv">Τίποτα δεν δημοσιεύεται μόνο του. Η υπογραφή μένει δική σας.</p>
+  </div>
+</section>
+
+<section class="sec cta">
+  <div class="wrap">
+    <h2 class="rv">Η σύνταξή σας, <em>ένα βήμα μπροστά.</em></h2>
+    <p class="rv">Μισή ώρα online, με τις δικές σας πηγές. Δείτε τι θα είχατε στα χέρια σας σήμερα το πρωί.</p>
+    <form class="lead short rv" name="demo-request" method="POST" action="https://app.newsengine.gr/demo-request" novalidate>
+      <input type="hidden" name="page" value="home">
+      <p class="hp" aria-hidden="true"><label>Αφήστε το κενό <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+      <div class="field"><label for="f-name">Όνομα</label><input id="f-name" name="name" autocomplete="name" required></div>
+      <div class="field"><label for="f-site">Site</label><input id="f-site" name="site" required></div>
+      <div class="field full"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+      <button class="btn primary" type="submit">Ζητήστε demo</button>
+      <div class="ok" role="status">Ευχαριστούμε. Θα σας γράψουμε μέσα στη μέρα.</div>
+      <div class="err" role="alert">Δεν στάλθηκε. Δοκιμάστε ξανά σε λίγο.</div>
+      <p class="fine">Τα στοιχεία σας χρησιμοποιούνται μόνο για να σας απαντήσουμε.</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a class="mark" href="#top" aria-label="newsengine"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#15171C"/><rect x="8" y="9" width="12" height="3" rx="1.5" fill="#F6F3EC"/><rect x="8" y="15" width="16" height="3" rx="1.5" fill="#F6F3EC"/><rect x="8" y="21" width="10" height="3" rx="1.5" fill="#F6F3EC"/><circle cx="24.5" cy="10.5" r="2.5" fill="#C21F34"/></svg><b>newsengine</b></a>
+    <span style="display:flex;gap:18px;align-items:center;flex-wrap:wrap"><a href="demo.html">Demo</a><a href="https://app.newsengine.gr/login">Είσοδος</a><a href="https://app.newsengine.gr/privacy">Απόρρητο</a><a href="https://app.newsengine.gr/terms">Όροι</a></span>
+    <span>© 2026 newsengine</span>
+  </div>
+</footer>
+
+<div class="lb" id="lightbox" hidden><button type="button" class="lb-x" aria-label="Κλείσιμο">×</button><div class="lb-in"></div></div>
+
+<script src="desk.js?v=12"></script>
+<script src="motion.js?v=6"></script>
+<script src="more.js?v=10"></script>
+</body>
+</html>
