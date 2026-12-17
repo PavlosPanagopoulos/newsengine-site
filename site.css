@@ -361,3 +361,17 @@ form.lead .btn[disabled]{opacity:.6;cursor:wait}
 .hp{position:absolute;left:-9999px}
 @media (max-width:980px){form.lead.short .err,form.lead.short .fine{grid-column:span 1}}
 @media (max-width:640px){.fcards{grid-template-columns:1fr}}
+
+/* 17/12/2026 (Παύλος): σε υπολογιστή όλη η σελίδα όπως στο 93% του browser· το περιεχόμενο
+   φαρδαίνει αντίστοιχα και τα κενά ανάμεσα στις ενότητες μικραίνουν, για να μη μένουν μεγάλα
+   άδεια σημεία. Τα σενάρια διαιρούν τις μετρήσεις θέσης με το zoom (more.js neZoom).
+   Η μπάρα, το hero και η λωρίδα «Κάθε πηγή» μένουν όπως ήταν (Παύλος, 17/12): zoom πίσω στο 100%. */
+@media (min-width:981px){
+  html{zoom:.93}
+  .nav,.hero,.strip{zoom:1.07527}
+  .wrap{max-width:1300px}
+  .wrap.wide{max-width:1560px}
+  .nav .wrap,.hero .wrap,.strip .wrap{max-width:1180px}
+  .sec{padding:112px 0}
+  .feat+.feat{margin-top:124px}
+}

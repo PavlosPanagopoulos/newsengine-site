@@ -1,3 +1,10 @@
+/* Σε υπολογιστή η σελίδα έχει zoom .93 (site.css): το getBoundingClientRect μετρά στην οθόνη,
+   ενώ οι τιμές CSS μέσα στη σελίδα είναι πριν από το zoom· γι' αυτό διαιρούμε με το zoom. */
+function neZoom(el) {
+  if (el && typeof el.currentCSSZoom === 'number' && el.currentCSSZoom > 0) return el.currentCSSZoom;
+  var z = parseFloat(getComputedStyle(document.documentElement).zoom); return z > 0 && isFinite(z) ? z : 1;
+}
+
 /* Κινήσεις των νέων ενοτήτων: εικόνες που «σηκώνονται», γραμμή βημάτων, κάρτες που παίζουν
    όταν φανούν, γραφή χαρακτήρα-χαρακτήρα, νούμερα που μετράνε, φως που ακολουθεί το ποντίκι. */
 (function () {
@@ -43,7 +50,7 @@
   if (fine && !reduce) each('.b-card', function (c) {
     c.addEventListener('pointermove', function (e) {
       var r = c.getBoundingClientRect();
-      c.style.setProperty('--x', (e.clientX - r.left) + 'px'); c.style.setProperty('--y', (e.clientY - r.top) + 'px');
+      var z = neZoom(); c.style.setProperty('--x', ((e.clientX - r.left) / z) + 'px'); c.style.setProperty('--y', ((e.clientY - r.top) / z) + 'px');
     });
   });
 
@@ -57,8 +64,9 @@
     var vStop = function () { vT.forEach(clearTimeout); vT = []; };
     var vAim = function (el) {
       var s = vs.getBoundingClientRect(), t = el.getBoundingClientRect();
-      vs.style.setProperty('--vx', Math.round(t.left - s.left + t.width * 0.5) + 'px');
-      vs.style.setProperty('--vy', Math.round(t.top - s.top + t.height * 0.45) + 'px');
+      var z = neZoom();
+      vs.style.setProperty('--vx', Math.round((t.left - s.left + t.width * 0.5) / z) + 'px');
+      vs.style.setProperty('--vy', Math.round((t.top - s.top + t.height * 0.45) / z) + 'px');
     };
     var vHome = function () {
       vs.style.setProperty('--vx', Math.round(vs.clientWidth * 0.9) + 'px');
@@ -158,8 +166,9 @@
   function filmStop() { filmT.forEach(clearTimeout); filmT = []; }
   function aim(sel) {
     var s = stage.getBoundingClientRect(), t = film.querySelector(sel).getBoundingClientRect();
-    film.style.setProperty('--cx', Math.round(t.left - s.left + t.width * 0.5) + 'px');
-    film.style.setProperty('--cy', Math.round(t.top - s.top + t.height * 0.45) + 'px');
+    var z = neZoom();
+    film.style.setProperty('--cx', Math.round((t.left - s.left + t.width * 0.5) / z) + 'px');
+    film.style.setProperty('--cy', Math.round((t.top - s.top + t.height * 0.45) / z) + 'px');
   }
   function press(sel) {
     var c = film.querySelector('.bf-cur'), b = film.querySelector(sel);
@@ -173,8 +182,8 @@
     if (reduce) { film.className = 'bf s2 s3 s5 s6'; return; }
     var s = stage.getBoundingClientRect();
     film.className = 'bf snap';
-    film.style.setProperty('--cx', Math.round(s.width * 0.9) + 'px');
-    film.style.setProperty('--cy', Math.round(s.height * 0.92) + 'px');
+    film.style.setProperty('--cx', Math.round(s.width * 0.9 / neZoom()) + 'px');
+    film.style.setProperty('--cy', Math.round(s.height * 0.92 / neZoom()) + 'px');
     void film.offsetWidth;
     film.className = 'bf';
     at(500, function () { aim('.r1 .bf-pen'); });
@@ -299,8 +308,8 @@
     void fs.offsetWidth; fs.classList.remove('snap');
   }
   function at(el, dx, dy) {
-    var r = el.getBoundingClientRect(), s = fs.getBoundingClientRect();
-    return [r.left - s.left + (dx == null ? r.width / 2 : dx), r.top - s.top + (dy == null ? r.height / 2 : dy)];
+    var r = el.getBoundingClientRect(), s = fs.getBoundingClientRect(), z = neZoom();
+    return [(r.left - s.left) / z + (dx == null ? r.width / 2 / z : dx), (r.top - s.top) / z + (dy == null ? r.height / 2 / z : dy)];
   }
   var timers = [], running = false;
   function later(ms, fn) { timers.push(setTimeout(fn, ms)); }
@@ -361,9 +370,9 @@
     function home() { el.style.setProperty('--cx', (el.clientWidth - 46) + 'px'); el.style.setProperty('--cy', (el.clientHeight - 46) + 'px'); }
     function aim(sel, dx, dy) {
       var t = el.querySelector(sel); if (!t) return;
-      var r = t.getBoundingClientRect(), s = el.getBoundingClientRect();
-      el.style.setProperty('--cx', (r.left - s.left + (dx == null ? r.width / 2 : dx)) + 'px');
-      el.style.setProperty('--cy', (r.top - s.top + (dy == null ? r.height / 2 : dy)) + 'px');
+      var r = t.getBoundingClientRect(), s = el.getBoundingClientRect(), z = neZoom();
+      el.style.setProperty('--cx', ((r.left - s.left) / z + (dx == null ? r.width / 2 / z : dx)) + 'px');
+      el.style.setProperty('--cy', ((r.top - s.top) / z + (dy == null ? r.height / 2 / z : dy)) + 'px');
     }
     var api = { el: el, aim: aim, home: home };
     function reset() {
@@ -395,20 +404,45 @@
   if (ds) {
     var T1 = 'Φωτιά κοντά στον Τύρναβο, 18 πυροσβέστες στο σημείο', T2 = 'Φωτιά στον Τύρναβο, ισχυρές δυνάμεις της Πυροσβεστικής';
     var title = document.getElementById('ds-title'), alt = document.getElementById('ds-alt'), tone = document.getElementById('ds-tone');
+    var nEl = document.getElementById('ds-n'), proof = document.getElementById('ds-proof');
+    var count = function (k) { return function () { if (nEl) nEl.textContent = String(k); }; };
     stage(ds, [
-      [900, add('s1')], [2100, add('s2')], [3000, add('s3')], [4000, add('s4')],
-      [5600, function (a) { a.aim('.ds-alts .a2', 30, 14); }],
-      [6500, add('pa')], [6700, function (a) { a.el.classList.remove('pa'); title.textContent = T2; alt.textContent = T1; a.el.classList.add('s5'); }],
-      [7600, function (a) { a.aim('.ds-tone', 60, 22); }],
-      [8400, function (a) { a.el.classList.add('typing'); typeInto(tone, 'πιο σύντομο', 75); }],
-      [9600, function (a) { a.el.classList.remove('typing'); a.aim('.ds-re', null, 24); }],
-      [10500, add('pr')], [10700, function (a) { a.el.classList.remove('pr'); a.el.classList.add('s6'); }],
-      [11900, add('s7')],
-      [12600, function (a) { a.aim('.ds-go', null, 24); }],
-      [13500, add('pg')], [13700, function (a) { a.el.classList.remove('pg'); a.el.classList.add('s8'); }],
-      [14400, function (a) { a.home(); }]
-    ], 17500, function () { title.textContent = T1; alt.textContent = T2; tone.textContent = ''; },
-    function (a) { ['s1', 's2', 's3', 's4', 's5', 's6', 's7', 's8'].forEach(function (c) { a.el.classList.add(c); }); title.textContent = T2; alt.textContent = T1; tone.textContent = 'πιο σύντομο'; });
+      [900, add('s1')], [2100, add('s2')], [3000, add('s3')],
+      [4000, function (a) { a.el.classList.add('s4', 'chk'); }],
+      [4350, count(1)], [4750, count(2)], [5150, count(3)], [5550, count(4)],
+      [5900, function (a) { a.el.classList.remove('chk'); if (proof) proof.classList.add('on'); }],
+      [6400, function (a) { a.aim('.ds-alts .a2', 30, 14); }],
+      [7300, add('pa')], [7500, function (a) { a.el.classList.remove('pa'); title.textContent = T2; alt.textContent = T1; a.el.classList.add('s5'); }],
+      [8400, function (a) { a.aim('.ds-tone', 60, 22); }],
+      [9200, function (a) { a.el.classList.add('typing'); typeInto(tone, 'πιο σύντομο', 75); }],
+      [10400, function (a) { a.el.classList.remove('typing'); a.aim('.ds-re', null, 24); }],
+      [11300, add('pr')], [11500, function (a) { a.el.classList.remove('pr'); a.el.classList.add('s6'); }],
+      [12700, add('s7')],
+      [13400, function (a) { a.aim('.ds-go', null, 24); }],
+      [14300, add('pg')], [14500, function (a) { a.el.classList.remove('pg'); a.el.classList.add('s8'); }],
+      [15200, function (a) { a.home(); }]
+    ], 18300, function () { title.textContent = T1; alt.textContent = T2; tone.textContent = ''; if (nEl) nEl.textContent = '0'; },
+    function (a) { ['s1', 's2', 's3', 's4', 's5', 's6', 's7', 's8'].forEach(function (c) { a.el.classList.add(c); }); title.textContent = T2; alt.textContent = T1; tone.textContent = 'πιο σύντομο'; if (nEl) nEl.textContent = '4'; if (proof) proof.classList.add('on'); });
+  }
+
+  /* «Αποδελτίωση»: οι αναφορές έρχονται, «Ανάλυση διάθεσης», η αναφορά σε PDF */
+  var ms = document.getElementById('ms');
+  if (ms) {
+    var mn = document.getElementById('ms-n'), mplan = [];
+    [600, 1300, 2000, 2700, 3400].forEach(function (t, i) {
+      mplan.push([t, function (a) { a.el.classList.add('i' + (i + 1)); mn.textContent = String(i + 1); }]);
+    });
+    mplan.push([4300, function (a) { a.aim('.ms-an', null, 20); }]);
+    mplan.push([5100, add('pan')]);
+    mplan.push([5300, function (a) { a.el.classList.remove('pan'); a.el.classList.add('an'); }]);
+    [5800, 6100, 6400, 6700, 7000].forEach(function (t, i) { mplan.push([t, add('m' + (i + 1))]); });
+    mplan.push([7400, function (a) { a.el.classList.remove('an'); a.el.classList.add('sum'); }]);
+    mplan.push([8600, function (a) { a.aim('.ms-pdf', null, 20); }]);
+    mplan.push([9400, add('pp')]);
+    mplan.push([9600, function (a) { a.el.classList.remove('pp'); a.el.classList.add('pdf'); }]);
+    mplan.push([10600, function (a) { a.home(); }]);
+    stage(ms, mplan, 13800, function () { mn.textContent = '0'; },
+      function (a) { ['i1', 'i2', 'i3', 'i4', 'i5', 'm1', 'm2', 'm3', 'm4', 'm5', 'sum', 'pdf'].forEach(function (c) { a.el.classList.add(c); }); mn.textContent = '5'; });
   }
 
   /* «Έρευνα» */
@@ -457,8 +491,8 @@
   function later(ms, fn) { timers.push(setTimeout(fn, ms)); }
   function home() { ra.style.setProperty('--cx', (ra.clientWidth - 46) + 'px'); ra.style.setProperty('--cy', (ra.clientHeight - 46) + 'px'); }
   function aim(el, dx, dy) {
-    var r = el.getBoundingClientRect(), s = ra.getBoundingClientRect();
-    ra.style.setProperty('--cx', (r.left - s.left + dx) + 'px'); ra.style.setProperty('--cy', (r.top - s.top + dy) + 'px');
+    var r = el.getBoundingClientRect(), s = ra.getBoundingClientRect(), z = neZoom();
+    ra.style.setProperty('--cx', ((r.left - s.left) / z + dx) + 'px'); ra.style.setProperty('--cy', ((r.top - s.top) / z + dy) + 'px');
   }
   function row(t) {
     var d = document.createElement('div'); d.className = 'ra-t';

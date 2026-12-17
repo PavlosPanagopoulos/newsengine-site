@@ -57,7 +57,8 @@
     Array.prototype.forEach.call(document.querySelectorAll('.btn'), function (b) {
       b.addEventListener('pointermove', function (e) {
         var r = b.getBoundingClientRect();
-        b.style.translate = ((e.clientX - r.left - r.width / 2) * 0.22).toFixed(1) + 'px ' + ((e.clientY - r.top - r.height / 2) * 0.3).toFixed(1) + 'px';
+        var z = typeof neZoom === 'function' ? neZoom(b) : 1;
+        b.style.translate = ((e.clientX - r.left - r.width / 2) * 0.22 / z).toFixed(1) + 'px ' + ((e.clientY - r.top - r.height / 2) * 0.3 / z).toFixed(1) + 'px';
       });
       b.addEventListener('pointerleave', function () { b.style.translate = '0px 0px'; });
     });

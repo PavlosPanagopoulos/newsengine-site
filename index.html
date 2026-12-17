@@ -15,8 +15,8 @@
 <meta property="og:locale" content="el_GR">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/ibm-plex-sans-greek.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=8">
-<link rel="stylesheet" href="more.css?v=15">
+<link rel="stylesheet" href="site.css?v=9">
+<link rel="stylesheet" href="more.css?v=16">
 </head>
 <body>
 <div id="progress" aria-hidden="true"></div>
@@ -26,10 +26,8 @@
     <a class="mark" href="#top" aria-label="newsengine, αρχή της σελίδας"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#15171C"/><rect x="8" y="9" width="12" height="3" rx="1.5" fill="#F6F3EC"/><rect x="8" y="15" width="16" height="3" rx="1.5" fill="#F6F3EC"/><rect x="8" y="21" width="10" height="3" rx="1.5" fill="#F6F3EC"/><circle cx="24.5" cy="10.5" r="2.5" fill="#C21F34"/></svg><b>newsengine</b></a>
     <nav class="links" aria-label="Ενότητες">
       <a href="#proi">Πώς δουλεύει</a>
-      <a href="#erevna">Έρευνα</a>
-      <a href="#radar">Ραντάρ</a>
-      <a href="#ektakta">Έκτακτα</a>
-      <a href="#ola">Όλα</a>
+      <a href="#arthro">Γράψε</a>
+      <a href="#apodeltiosi">Αποδελτίωση</a>
       <a href="https://app.newsengine.gr/login">Είσοδος</a>
     </nav>
     <a class="btn primary" href="demo.html">Ζητήστε demo</a>
@@ -206,20 +204,21 @@
         <span class="eyebrow">Γράψε</span>
         <h2 style="margin-top:12px">Από την είδηση στο άρθρο, <em>σε ένα λεπτό.</em></h2>
         <p>Πατάτε «Γράψε» και παίρνετε ολόκληρο άρθρο στο ύφος του site σας: τίτλο για Google, lead, κείμενο, ετικέτες. Ο δημοσιογράφος ελέγχει και εγκρίνει. Δεν ξεκινά από λευκή σελίδα.</p>
-        <ul class="ticks"><li>Ό,τι δεν βρέθηκε στην πηγή ειδοποιεί άνθρωπο</li><li>Εναλλακτικοί τίτλοι με ένα κλικ</li><li>«Ξαναγράψε» με το ύφος που θέλετε</li></ul>
+        <div class="proof" id="ds-proof"><i></i><b><span>Κάθε όνομα και κάθε αριθμός ελέγχεται με την πηγή.</span></b></div>
+        <ul class="ticks"><li>Εναλλακτικοί τίτλοι με ένα κλικ</li><li>«Ξαναγράψε» με το ύφος που θέλετε</li></ul>
       </div>
       <div class="frame rv in-clip st-frame">
         <div class="ds" id="ds" aria-hidden="true">
-          <div class="ds-top"><span><small>Ειδησεογραφικό site · 09:38</small><b>Προσχέδιο</b></span><em class="ds-st"><i></i><span class="w">γράφεται…</span><span class="r">για έλεγχο</span><span class="ok">στο WordPress</span></em></div>
+          <div class="ds-top"><span><small>Ειδησεογραφικό site · 09:38</small><b>Προσχέδιο</b></span><em class="ds-st"><i></i><span class="w">γράφεται…</span><span class="c">έλεγχος με την πηγή</span><span class="r">για έλεγχο</span><span class="ok">στο WordPress</span></em></div>
           <div class="ds-body">
             <div class="ds-wait"><i></i>Γράφεται στο ύφος του site σας…</div>
             <h5 class="ds-t" id="ds-title">Φωτιά κοντά στον Τύρναβο, 18 πυροσβέστες στο σημείο</h5>
             <div class="ds-seo"><span>✓ τίτλος για Google</span><span>✓ η κύρια φράση στον τίτλο</span></div>
             <div class="ds-alts"><small>Άλλοι τίτλοι</small><span class="alt a1">Τύρναβος: σε εξέλιξη φωτιά σε χορτολιβαδική έκταση</span><span class="alt a2" id="ds-alt">Φωτιά στον Τύρναβο, ισχυρές δυνάμεις της Πυροσβεστικής</span></div>
-            <p class="ds-lead">Σε εξέλιξη βρίσκεται από το πρωί φωτιά σε χορτολιβαδική έκταση κοντά στον Τύρναβο.</p>
-            <div class="ds-txt"><p class="v1">Στο σημείο επιχειρούν 18 πυροσβέστες με 6 οχήματα. <span class="flag">Ο δήμαρχος ζήτησε από τους κατοίκους να μείνουν μακριά.</span> Δεν απειλούνται σπίτια.</p><p class="v2">Επιχειρούν 18 πυροσβέστες με 6 οχήματα. Δεν απειλούνται σπίτια.</p><div class="ds-shim"><i></i><i></i></div></div>
+            <p class="ds-lead">Σε εξέλιξη βρίσκεται από το πρωί φωτιά σε χορτολιβαδική έκταση κοντά στον <b class="ck k1">Τύρναβο</b>.</p>
+            <div class="ds-txt"><p class="v1">Στο σημείο επιχειρούν <b class="ck k2">18 πυροσβέστες</b> με <b class="ck k3">6 οχήματα</b> της <b class="ck k4">Πυροσβεστικής</b>. Η φωτιά καίει χαμηλή βλάστηση και δεν απειλούνται σπίτια.</p><p class="v2">Επιχειρούν <b class="ck k2">18 πυροσβέστες</b> με <b class="ck k3">6 οχήματα</b>. Δεν απειλούνται σπίτια.</p><div class="ds-shim"><i></i><i></i></div></div>
             <div class="ds-tags"><span>Τύρναβος</span><span>Πυρκαγιά</span><span>Πυροσβεστική</span></div>
-            <div class="ds-note"><i>!</i><span><b>Δεν βρέθηκε στην πηγή</b>Ο επιμελητής ειδοποιήθηκε να το ελέγξει.</span></div>
+            <div class="ds-note"><i></i><b>Ονόματα και αριθμοί</b><em><span id="ds-n">0</span> από 4 στην πηγή</em></div>
           </div>
           <div class="ds-bar"><span class="ds-tone"><small>Ύφος</small><span id="ds-tone"></span><i></i></span><span class="ds-re">Ξαναγράψε</span><span class="ds-go">Έγκριση<span class="wp">&nbsp;→ WordPress</span></span></div>
           <svg class="st-cur" viewBox="0 0 24 24"><path d="M5 3l14 8-6.2 1.6L9.6 19z" fill="#FFF" stroke="#15171C" stroke-width="1.6" stroke-linejoin="round"/></svg>
@@ -343,7 +342,6 @@
         </div>
       </div>
     </div>
-    </div>
 
     <div class="feat" id="ektakta">
       <div class="rv">
@@ -362,6 +360,36 @@
         <span class="lens" aria-hidden="true"></span>
         <div class="hs-card" hidden><b></b><p></p></div>
         <button type="button" class="zoom" aria-label="Μεγέθυνση της οθόνης">⤢</button>
+      </div>
+    </div>
+
+    <div class="feat flip" id="apodeltiosi">
+      <div class="rv">
+        <span class="eyebrow">Αποδελτίωση</span>
+        <h2 style="margin-top:12px">Ό,τι γράφεται για εσάς, <em>με τη διάθεσή του.</em></h2>
+        <p>Πρόσωπα, φορείς, θέματα: το newsengine βρίσκει μόνο του κάθε αναφορά, σε εκατοντάδες μέσα και στη Διαύγεια. Για κάθε πρόσωπο, με ένα κλικ, βλέπετε αν η κάλυψη είναι θετική, ουδέτερη ή αρνητική.</p>
+        <ul class="ticks"><li>Κάθε αναφορά, χωρίς ψάξιμο</li><li>Θετική, ουδέτερη ή αρνητική, σε κάθε δημοσίευμα</li><li>Αναφορά περιόδου σε PDF και Excel</li></ul>
+      </div>
+      <div class="frame rv in-clip-r st-frame">
+        <div class="ms" id="ms" aria-hidden="true">
+          <div class="ms-top"><span><small>Πρόσωπα και φορείς · σήμερα</small><b>Αποδελτίωση</b></span><em class="fs-live"><i></i>τώρα</em></div>
+          <div class="ms-body">
+            <div class="ms-who"><small>Παρακολουθείτε</small><span class="on">Ο δήμαρχός σας</span><span>Η εταιρεία σας</span><span>Το λιμάνι</span></div>
+            <div class="ms-main">
+              <div class="ms-list">
+                <div class="ms-row r1"><small><b>Περιφερειακό site</b> · 08:12</small><span>Ο <mark>δήμαρχος</mark> εγκαινίασε τη νέα παιδική χαρά στο κέντρο</span><em class="pos">Θετική</em></div>
+                <div class="ms-row r2"><small><b>Πανελλαδικό site</b> · 09:05</small><span>Ο <mark>δήμαρχος</mark> στη σύσκεψη για την αντιπυρική περίοδο</span><em class="neu">Ουδέτερη</em></div>
+                <div class="ms-row r3"><small><b>Ειδησεογραφικό site</b> · 09:40</small><span>Ο <mark>δήμαρχος</mark> για τις διακοπές νερού: λύση ως την Παρασκευή</span><em class="neu">Ουδέτερη</em></div>
+                <div class="ms-row r4"><small><b>Τοπικό site</b> · 10:15</small><span>Παράπονα για τα σκουπίδια, πυρά κατά του <mark>δημάρχου</mark></span><em class="neg">Αρνητική</em></div>
+                <div class="ms-row r5"><small><b>Περιφερειακό site</b> · 10:52</small><span>Βραβείο για την ανακύκλωση, δηλώσεις του <mark>δημάρχου</mark></span><em class="pos">Θετική</em></div>
+              </div>
+              <div class="ms-mood"><div class="ms-bars"><span class="pos"></span><span class="neu"></span><span class="neg"></span></div><div class="ms-leg"><span class="pos">2 θετικές</span><span class="neu">2 ουδέτερες</span><span class="neg">1 αρνητική</span></div></div>
+            </div>
+          </div>
+          <div class="ms-bar"><span class="ms-cnt"><b id="ms-n">0</b> αναφορές σήμερα</span><span class="ms-an"><i></i>Ανάλυση διάθεσης</span><span class="ms-pdf">PDF</span></div>
+          <div class="ms-toast"><i>✓</i><span><b>Αναφορά περιόδου</b> σε PDF, έτοιμη</span></div>
+          <svg class="st-cur" viewBox="0 0 24 24"><path d="M5 3l14 8-6.2 1.6L9.6 19z" fill="#FFF" stroke="#15171C" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        </div>
       </div>
     </div>
   </div>
@@ -446,7 +474,7 @@
 <div class="lb" id="lightbox" hidden><button type="button" class="lb-x" aria-label="Κλείσιμο">×</button><div class="lb-in"></div></div>
 
 <script src="desk.js?v=12"></script>
-<script src="motion.js?v=6"></script>
-<script src="more.js?v=10"></script>
+<script src="motion.js?v=7"></script>
+<script src="more.js?v=11"></script>
 </body>
 </html>
