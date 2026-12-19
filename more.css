@@ -393,14 +393,7 @@
 @media (prefers-reduced-motion:reduce){.ra *,.ra .st-cur{animation:none!important;transition:none!important}}
 
 /* ---------- η οθόνη-δείγμα όπως η εφαρμογή σήμερα (16/12/2026): ολόκληρη, χωρίς κόψιμο ---------- */
-.hero-stack{display:flex;flex-direction:column;gap:40px}
-/* το κείμενο αριστερά, κάτω από τον τίτλο· τα κουμπιά δεξιά στην ίδια γραμμή (Παύλος, 19/12) */
-.hero{padding-top:60px}
-.hero-top{display:flex;flex-direction:column;gap:26px}
-.hero-top h1 .rot{display:grid;width:max-content}
-.hero-top>div:last-child{display:flex;align-items:flex-end;justify-content:space-between;gap:28px 48px;flex-wrap:wrap}
-.hero-top .lede{margin-top:0;max-width:34em}
-.hero-top .ctas{margin-top:0;flex:none}
+.hero-stack{display:flex;flex-direction:column;gap:64px}
 /* νέα είδηση στη Ροή: οι άλλες γλιστρούν κάτω, η νέα φωτίζεται για λίγο */
 .hero #feed>.a-it{position:relative}
 .hero #feed>.a-it.new{animation:drop .6s cubic-bezier(.23,1,.32,1),it-flash 3.2s cubic-bezier(.23,1,.32,1)}
@@ -489,6 +482,42 @@
   .hero .a-res,.hero .a-open,.hero .a-new{height:32px;padding:0 11px;font-size:13px}
   .hero #feed>.a-it:nth-child(n+4){display:none}
   .hero #feed>.a-it:nth-child(3){border-bottom:0}
+}
+/* ---------- το hero όπως πριν (Παύλος, 19/12): κείμενο αριστερά, η εφαρμογή δεξιά ---------- */
+@media (min-width:981px){.hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:56px;align-items:center}}
+.hero-grid .lede{margin-top:28px}
+.hero-grid .app{grid-template-columns:178px minmax(0,1fr);height:560px;font-size:14px}
+.hero-grid .app-nav{padding:14px 10px 12px}
+.hero-grid .app-logo{padding:2px 6px 10px;gap:9px}
+.hero-grid .app-logo svg{width:28px;height:28px}
+.hero-grid .app-logo span{font-size:14px}
+.hero-grid .app-logo small{font-size:12px}
+.hero-grid .app-grp{font-size:12px;padding:10px 8px 4px}
+.hero-grid .app-menu button,.hero-grid .app-menu span,.hero-grid .app-menu span.app-static,.hero-grid .app-foot span.app-static{font-size:13.5px;padding:7px 8px;gap:9px}
+.hero-grid .app-menu svg,.hero-grid .app-foot svg{width:16px;height:16px}
+.hero-grid .app-menu button.on::before{left:-10px;top:7px;bottom:7px}
+.hero-grid .app-foot{gap:2px;padding-top:8px}
+.hero-grid .app-me{padding:10px 8px 0;font-size:13px}
+.hero-grid .app-me i{width:26px;height:26px}
+.hero-grid .app-head{padding:14px 18px 12px}
+.hero-grid .app-head b{font-size:21px}
+.hero-grid #panel{padding:14px 14px 16px;gap:10px;flex:1;min-height:0;overflow:hidden}
+.hero-grid .a-filters{display:none}
+.hero-grid .a-it{grid-template-columns:46px minmax(0,1fr);gap:10px;padding:13px 14px}
+.hero-grid .a-it time{font-size:13px}
+.hero-grid .a-src{font-size:13px}
+.hero-grid .a-hl{font-size:15px}
+.hero-grid .a-acts{margin-top:8px}
+.hero-grid .a-pen{width:32px;height:32px}
+.hero-grid .a-res,.hero-grid .a-open,.hero-grid .a-new{height:32px;padding:0 11px;font-size:13px}
+.hero-grid .a-dl,.hero-grid .a-gap{padding:13px 14px}
+.hero-grid .a-dv,.hero-grid .a-rs{padding:14px 16px 16px}
+.hero-grid .a-toast{width:min(260px,72%)}
+@media (min-width:981px){.hero{padding-bottom:96px}}
+@media (max-width:980px){.hero-grid .app{grid-template-columns:200px minmax(0,1fr);height:auto}}
+@media (max-width:640px){
+  .hero-grid .app{grid-template-columns:52px minmax(0,1fr)}
+  .hero-grid .app-menu button,.hero-grid .app-menu span,.hero-grid .app-menu span.app-static{font-size:0;justify-content:center;padding:9px 0}
 }
 
 /* ---------- κείμενα των ενοτήτων ---------- */
