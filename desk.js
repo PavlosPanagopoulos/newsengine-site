@@ -3,6 +3,8 @@
   var desk = document.getElementById('desk');
   if (!desk) return;
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var EN = document.documentElement.lang === 'en';
+  function L(el, en) { return EN ? en : el; }
   var panel = document.getElementById('panel');
   var head = document.getElementById('app-head');
   var navs = desk.querySelectorAll('[data-tab]');
@@ -12,7 +14,14 @@
   var PEN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
   var LENS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v5M6 3v18h6M6 3H5M14 3v4h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="16.5" cy="16.5" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M19 19l2 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
 
-  var queue = [
+  var queue = EN ? [
+    ['Volos Port Authority', 'Ferries to the Sporades held in port by gale-force winds', 'Sporades'],
+    ['Thessaly Police', 'Traffic changes in the centre for Sunday’s parade', ''],
+    ['Diavgeia · Municipality of Tyrnavos', 'Design contract awarded for the new municipal pool', 'Tyrnavos'],
+    ['Ephorate of Antiquities', 'Free entry to the Ancient Theatre on Sunday', ''],
+    ['Region of Thessaly', 'Applications for young farmers open until 20 December', ''],
+    ['Larissa Water Utility', 'Water supply restored in Agios Thomas', 'Agios Thomas']
+  ] : [
     ['Λιμεναρχείο Βόλου', 'Δεμένα τα πλοία για τις Σποράδες λόγω θυελλωδών ανέμων', 'Σποράδες'],
     ['Αστυνομία Θεσσαλίας', 'Κυκλοφοριακές ρυθμίσεις στο κέντρο για την παρέλαση της Κυριακής', ''],
     ['Διαύγεια · Δήμος Τυρνάβου', 'Ανατέθηκε η μελέτη για το νέο δημοτικό κολυμβητήριο', 'Τυρνάβου'],
@@ -44,13 +53,37 @@
       { time: '08:57', level: 'maybe', kind: 'Καιρός', title: 'Έκτακτο δελτίο για ισχυρές βροχές από το απόγευμα', n: 3, copies: 2 }
     ]
   };
-  var LABEL = { pending: 'για έλεγχο', approved: 'στο WordPress', rejected: 'στον κάδο', writing: 'γράφεται…' };
-  var TITLE = { feed: ['Ροή', '37 πηγές · οι τελευταίες 72 ώρες'], drafts: ['Προσχέδια', ''], radar: ['Ραντάρ', 'οι τελευταίες 48 ώρες'], breaking: ['Έκτακτα', 'οι τελευταίες 24 ώρες'], research: ['Έρευνα', ''] };
+  var DATA_EN = {
+    feed: [
+      { id: 1, time: '09:42', src: 'Municipality of Larissa', text: 'Water cut in Agios Thomas on Thursday from 08:00 to 14:00', kw: 'Agios Thomas', draft: 1 },
+      { id: 2, time: '09:38', src: 'News site · Latest', text: 'Grass fire near Tyrnavos, 18 firefighters', kw: 'Tyrnavos', draft: 0 },
+      { id: 3, time: '09:31', src: 'Diavgeia · Region of Thessaly', text: '€412,000 approved for the regional road network', kw: '', draft: 0 },
+      { id: 4, time: '09:20', src: 'University of Thessaly', text: 'New master’s in Agricultural Economics, applications until 30 November', kw: '', draft: 0 },
+      { id: 5, time: '09:12', src: 'Larissa Water Utility', text: 'Water main replacement starts on Papanastasiou Street', kw: '', draft: 0 }
+    ],
+    drafts: [
+      { id: 1, src: 'Municipality of Larissa', time: '09:42', status: 'pending', title: 'Agios Thomas without water on Thursday', alts: ['Agios Thomas: water cut on Thursday 08:00–14:00', 'Water supply interrupted in Agios Thomas for a new main'], lead: 'Agios Thomas will be without water for six hours on Thursday while the new main is connected.', body: 'The cut will last from 8 in the morning until 2 in the afternoon. The water utility asks residents to store water for <mark>three</mark> days.', tags: ['Agios Thomas', 'Water utility', 'Water supply'], checked: false, note: '' },
+      { id: 2, src: 'Diavgeia · Region of Thessaly', time: '08:51', status: 'approved', title: '€412,000 from the Region for the road network', alts: [], lead: 'The Region of Thessaly approved €412,000 to repair the regional road network.', body: 'The works cover road surfaces damaged by the autumn rains.', tags: ['Region', 'Road network'], checked: true, note: 'In WordPress as a draft at 08:58.' }
+    ],
+    gaps: [
+      { id: 'g1', title: 'National road at Tempi closed for works', meta: 'first seen 07:55 · you have material: police notice', n: 2, src: 'Thessaly Police', draft: 0 },
+      { id: 'g2', title: 'New director at the General Hospital', meta: 'first seen 08:40 · you have material: decision on Diavgeia', n: 3, src: 'Diavgeia · General Hospital', draft: 0 },
+      { id: 'g3', title: 'Bus timetable changes for the villages', meta: 'first seen 09:15 · from their headlines', n: 2, src: 'their headlines', draft: 0 }
+    ],
+    breaking: [
+      { time: '09:40', level: 'hot', kind: 'Natural disaster', title: 'Magnitude 5.1 earthquake off Skyros, felt in Thessaly', n: 6, copies: 4 },
+      { time: '09:22', level: 'maybe', kind: 'Accident', title: 'Bus leaves the road on the national highway, injuries', n: 2, copies: 1 },
+      { time: '08:57', level: 'maybe', kind: 'Weather', title: 'Severe weather warning for heavy rain from the afternoon', n: 3, copies: 2 }
+    ]
+  };
+  if (EN) { S.feed = DATA_EN.feed; S.drafts = DATA_EN.drafts; S.gaps = DATA_EN.gaps; S.breaking = DATA_EN.breaking; }
+  var LABEL = EN ? { pending: 'to review', approved: 'in WordPress', rejected: 'in the bin', writing: 'writing…' } : { pending: 'για έλεγχο', approved: 'στο WordPress', rejected: 'στον κάδο', writing: 'γράφεται…' };
+  var TITLE = EN ? { feed: ['Feed', '37 sources · last 72 hours'], drafts: ['Drafts', ''], radar: ['Radar', 'last 48 hours'], breaking: ['Breaking', 'last 24 hours'], research: ['Research', ''] } : { feed: ['Ροή', '37 πηγές · οι τελευταίες 72 ώρες'], drafts: ['Προσχέδια', ''], radar: ['Ραντάρ', 'οι τελευταίες 48 ώρες'], breaking: ['Έκτακτα', 'οι τελευταίες 24 ώρες'], research: ['Έρευνα', ''] };
   function draft(id) { for (var i = 0; i < S.drafts.length; i++) if (S.drafts[i].id === id) return S.drafts[i]; return null; }
   function acts(writeAttr, researchAttr, d) {
-    if (d) return '<button type="button" class="a-open" data-open="' + d.id + '">' + (d.status === 'writing' ? 'γράφεται…' : 'Προσχέδιο →') + '</button>';
-    return '<button type="button" class="a-pen" ' + writeAttr + ' aria-label="Γράψε">' + PEN + '</button>' +
-      '<button type="button" class="a-res" ' + researchAttr + '>' + LENS + 'Έρευνα</button>';
+    if (d) return '<button type="button" class="a-open" data-open="' + d.id + '">' + (d.status === 'writing' ? L('γράφεται…', 'writing…') : L('Προσχέδιο →', 'Draft →')) + '</button>';
+    return '<button type="button" class="a-pen" ' + writeAttr + ' aria-label="' + L('Γράψε', 'Write') + '">' + PEN + '</button>' +
+      '<button type="button" class="a-res" ' + researchAttr + '>' + LENS + L('Έρευνα', 'Research') + '</button>';
   }
   function itemHtml(f, isNew) {
     var i = f.kw ? f.text.indexOf(f.kw) : -1;
@@ -58,13 +91,13 @@
     var d = f.draft ? draft(f.draft) : null;
     var cut = f.src.indexOf(' · '), src = cut > 0 ? '<span class="a-kind">' + esc(f.src.slice(0, cut)) + '</span>' + esc(f.src.slice(cut + 3)) : esc(f.src);
     return '<div class="a-it' + (isNew ? ' new' : '') + '"><time>' + f.time + '</time><div><div class="a-src">' + src +
-      (f.kw ? '<span class="a-dot">λέξη-κλειδί</span>' : '') + '</div><div class="a-hl">' + hl + '</div><div class="a-acts">' +
+      (f.kw ? '<span class="a-dot">' + L('λέξη-κλειδί', 'keyword') + '</span>' : '') + '</div><div class="a-hl">' + hl + '</div><div class="a-acts">' +
       acts('data-write="' + f.id + '"', 'data-research="' + f.id + '"', d) + '</div></div></div>';
   }
   function setHead() {
     var t = TITLE[S.tab];
     var pending = S.drafts.filter(function (d) { return d.status === 'pending'; }).length;
-    var sub = S.tab === 'drafts' ? pending + ' για έλεγχο' : t[1];
+    var sub = S.tab === 'drafts' ? pending + L(' για έλεγχο', ' to review') : t[1];
     head.innerHTML = '<small>' + esc(sub) + '</small><b>' + esc(t[0]) + '</b>';
     for (var n = 0; n < navs.length; n++) {
       var on = navs[n].getAttribute('data-tab') === S.tab;
@@ -74,29 +107,29 @@
     var c = document.getElementById('n-drafts'); if (c) c.textContent = pending ? String(pending) : '';
   }
   function draftView(d) {
-    var alts = d.alts.length ? '<div class="a-alts"><span>Άλλοι τίτλοι</span>' + d.alts.map(function (a, i) { return '<button type="button" data-alt="' + i + '">' + esc(a) + '</button>'; }).join('') + '</div>' : '';
+    var alts = d.alts.length ? '<div class="a-alts"><span>' + L('Άλλοι τίτλοι', 'Other headlines') + '</span>' + d.alts.map(function (a, i) { return '<button type="button" data-alt="' + i + '">' + esc(a) + '</button>'; }).join('') + '</div>' : '';
     var yellow = d.body.indexOf('<mark>') >= 0;
     var ok = !yellow || d.checked;
-    return '<div class="a-dv"><button type="button" class="a-back" data-tab="drafts">← Όλα τα προσχέδια</button>' +
+    return '<div class="a-dv"><button type="button" class="a-back" data-tab="drafts">' + L('← Όλα τα προσχέδια', '← All drafts') + '</button>' +
       '<div class="a-meta">' + esc(d.src) + ' · ' + d.time + ' <span class="a-st ' + d.status + '">' + LABEL[d.status] + '</span></div>' +
-      '<h5>' + esc(d.title) + '</h5><div class="a-seo"><span>✓ ' + d.title.length + '/70 χαρακτήρες</span><span>✓ η κύρια φράση στον τίτλο</span></div>' + alts +
+      '<h5>' + esc(d.title) + '</h5><div class="a-seo"><span>✓ ' + d.title.length + L('/70 χαρακτήρες', '/70 characters') + '</span><span>' + L('✓ η κύρια φράση στον τίτλο', '✓ key phrase in the headline') + '</span></div>' + alts +
       '<p class="a-lead">' + esc(d.lead) + '</p><p>' + d.body + '</p>' +
       '<div class="a-tags">' + d.tags.map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</div>' +
       (d.note ? '<div class="a-note">' + esc(d.note) + '</div>' : '') +
-      (d.status === 'pending' ? (yellow ? '<label class="a-chk"><input type="checkbox" data-check' + (d.checked ? ' checked' : '') + '> Έλεγξα τα κίτρινα με τις πηγές</label>' : '') +
-        '<div class="a-go"><button type="button" class="go" data-act="approve"' + (ok ? '' : ' disabled') + '>Έγκριση → WordPress</button><button type="button" data-act="reject">Στον κάδο</button></div>' : '') +
-      (d.status === 'rejected' ? '<div class="a-go"><button type="button" data-act="restore">Επαναφορά</button></div>' : '') + '</div>';
+      (d.status === 'pending' ? (yellow ? '<label class="a-chk"><input type="checkbox" data-check' + (d.checked ? ' checked' : '') + '> ' + L('Έλεγξα τα κίτρινα με τις πηγές', 'I checked the yellow parts against the sources') + '</label>' : '') +
+        '<div class="a-go"><button type="button" class="go" data-act="approve"' + (ok ? '' : ' disabled') + '>' + L('Έγκριση → WordPress', 'Approve → WordPress') + '</button><button type="button" data-act="reject">' + L('Στον κάδο', 'To the bin') + '</button></div>' : '') +
+      (d.status === 'rejected' ? '<div class="a-go"><button type="button" data-act="restore">' + L('Επαναφορά', 'Restore') + '</button></div>' : '') + '</div>';
   }
-  function angleOf(title) { return title.split(/[,:]/)[0] + ': τι σημαίνει για τους κατοίκους και τι ακολουθεί'; }
+  function angleOf(title) { return title.split(/[,:]/)[0] + L(': τι σημαίνει για τους κατοίκους και τι ακολουθεί', ': what it means for residents and what comes next'); }
   function researchView() {
     var r = S.research;
-    var steps = ['Διαβάζω το δημοσίευμα', 'Ψάχνω στο ίντερνετ · 3 αναζητήσεις', 'Βρήκα 24 πηγές', 'Πλευρές που δεν καλύπτει'];
+    var steps = EN ? ['Reading the story', 'Searching the web · 3 searches', 'Found 24 sources', 'Angles it does not cover'] : ['Διαβάζω το δημοσίευμα', 'Ψάχνω στο ίντερνετ · 3 αναζητήσεις', 'Βρήκα 24 πηγές', 'Πλευρές που δεν καλύπτει'];
     var html = '<div class="a-rs"><div class="a-meta">' + esc(r.src) + '</div><h5>' + esc(r.title) + '</h5><ol class="a-steps">' +
       steps.map(function (s, i) { return '<li class="' + (i < r.step ? 'done' : i === r.step ? 'now' : '') + '">' + s + '</li>'; }).join('') + '</ol>';
     if (r.step >= 4) {
-      html += '<div class="a-angle"><small>Πλευρά</small><b>' + esc(angleOf(r.title)) + '</b>' +
-        '<p>Το δημοσίευμα λέει τι έγινε, όχι τι σημαίνει για όσους ζουν εκεί. Οι αναγνώστες θέλουν να ξέρουν αν τους αφορά. <span class="a-cite">Ε3</span><span class="a-cite">Ε7</span></p>' +
-        (r.draft ? '<button type="button" class="a-open" data-open="' + r.draft + '">Προσχέδιο →</button>' : '<button type="button" class="a-new" data-angle>Νέο άρθρο από αυτή την πλευρά</button>') + '</div>';
+      html += '<div class="a-angle"><small>' + L('Πλευρά', 'Angle') + '</small><b>' + esc(angleOf(r.title)) + '</b>' +
+        '<p>' + L('Το δημοσίευμα λέει τι έγινε, όχι τι σημαίνει για όσους ζουν εκεί. Οι αναγνώστες θέλουν να ξέρουν αν τους αφορά.', 'The story says what happened, not what it means for the people who live there. Readers want to know if it affects them.') + ' <span class="a-cite">' + L('Ε3', 'S3') + '</span><span class="a-cite">' + L('Ε7', 'S7') + '</span></p>' +
+        (r.draft ? '<button type="button" class="a-open" data-open="' + r.draft + '">' + L('Προσχέδιο →', 'Draft →') + '</button>' : '<button type="button" class="a-new" data-angle>' + L('Νέο άρθρο από αυτή την πλευρά', 'New article from this angle') + '</button>') + '</div>';
     }
     return html + '</div>';
   }
@@ -104,10 +137,10 @@
     setHead();
     var html = '';
     if (S.tab === 'feed') {
-      html = '<div class="a-filters" aria-hidden="true"><label class="a-f wide"><small>Αναζήτηση</small><span></span></label>' +
-        '<label class="a-f"><small>Πηγή</small><span class="sel">Όλες οι πηγές</span></label>' +
-        '<label class="a-f"><small>Λέξη-κλειδί</small><span class="sel">Όλες οι λέξεις</span></label></div>' +
-        '<div class="a-body a-list"><div class="a-day">Σήμερα</div><div id="feed">' + S.feed.map(function (f) { return itemHtml(f, false); }).join('') + '</div></div>';
+      html = '<div class="a-filters" aria-hidden="true"><label class="a-f wide"><small>' + L('Αναζήτηση', 'Search') + '</small><span></span></label>' +
+        '<label class="a-f"><small>' + L('Πηγή', 'Source') + '</small><span class="sel">' + L('Όλες οι πηγές', 'All sources') + '</span></label>' +
+        '<label class="a-f"><small>' + L('Λέξη-κλειδί', 'Keyword') + '</small><span class="sel">' + L('Όλες οι λέξεις', 'All keywords') + '</span></label></div>' +
+        '<div class="a-body a-list"><div class="a-day">' + L('Σήμερα', 'Today') + '</div><div id="feed">' + S.feed.map(function (f) { return itemHtml(f, false); }).join('') + '</div></div>';
     } else if (S.tab === 'drafts' && !S.current) {
       html = '<div class="a-body">' + S.drafts.map(function (d) {
         return '<button type="button" class="a-dl" data-open="' + d.id + '"><span><span class="a-src">' + esc(d.src) + ' · ' + d.time + '</span><span class="a-hl">' + esc(d.title) + '</span></span><span class="a-st ' + d.status + '">' + LABEL[d.status] + '</span></button>';
@@ -115,17 +148,17 @@
     } else if (S.tab === 'drafts') {
       html = '<div class="a-body">' + draftView(draft(S.current)) + '</div>';
     } else if (S.tab === 'radar') {
-      html = '<div class="a-body"><div class="a-rh">Λείπουν από το site</div>' + S.gaps.map(function (g) {
+      html = '<div class="a-body"><div class="a-rh">' + L('Λείπουν από το site', 'Missing from your site') + '</div>' + S.gaps.map(function (g) {
         var d = g.draft ? draft(g.draft) : null;
-        return '<div class="a-gap"><div><div class="a-hl">' + esc(g.title) + '</div><small>' + esc(g.meta) + '</small></div><div class="a-who"><span class="a-n">' + g.n + ' το έχουν</span>' +
+        return '<div class="a-gap"><div><div class="a-hl">' + esc(g.title) + '</div><small>' + esc(g.meta) + '</small></div><div class="a-who"><span class="a-n">' + g.n + L(' το έχουν', ' have it') + '</span>' +
           acts('data-gap="' + g.id + '"', 'data-gapr="' + g.id + '"', d) + '</div></div>';
       }).join('') + '</div>';
     } else if (S.tab === 'breaking') {
       html = '<div class="a-body">' + S.breaking.map(function (b) {
-        return '<div class="a-it"><time>' + b.time + '</time><div><div class="a-src"><span class="a-lv ' + b.level + '">' + (b.level === 'hot' ? 'Έκτακτο' : 'Πιθανό έκτακτο') + '</span> ' + esc(b.kind) + '</div><div class="a-hl">' + esc(b.title) + '</div><div class="a-src">' + b.n + ' ανεξάρτητες πηγές · +' + b.copies + ' ίδιο κείμενο</div></div></div>';
+        return '<div class="a-it"><time>' + b.time + '</time><div><div class="a-src"><span class="a-lv ' + b.level + '">' + (b.level === 'hot' ? L('Έκτακτο', 'Breaking') : L('Πιθανό έκτακτο', 'Possibly breaking')) + '</span> ' + esc(b.kind) + '</div><div class="a-hl">' + esc(b.title) + '</div><div class="a-src">' + b.n + L(' ανεξάρτητες πηγές · +', ' independent sources · +') + b.copies + L(' ίδιο κείμενο', ' same text') + '</div></div></div>';
       }).join('') + '</div>';
     } else if (S.tab === 'research') {
-      html = '<div class="a-body">' + (S.research ? researchView() : '<div class="a-empty">Πατήστε «Έρευνα» σε μια είδηση της Ροής.</div>') + '</div>';
+      html = '<div class="a-body">' + (S.research ? researchView() : '<div class="a-empty">' + L('Πατήστε «Έρευνα» σε μια είδηση της Ροής.', 'Press “Research” on a story in the Feed.') + '</div>') + '</div>';
     }
     panel.innerHTML = html;
   }
@@ -144,15 +177,15 @@
   }
   function write(title, src, link) {
     var id = S.nextId++;
-    S.drafts.unshift({ id: id, src: src, time: now(), status: 'writing', title: title, alts: [], lead: 'Το μοντέλο διαβάζει το κείμενο της πηγής και γράφει στο ύφος του site.', body: 'Συνήθως 30–40 δευτερόλεπτα.', tags: [], checked: false, note: '' });
+    S.drafts.unshift({ id: id, src: src, time: now(), status: 'writing', title: title, alts: [], lead: L('Το μοντέλο διαβάζει το κείμενο της πηγής και γράφει στο ύφος του site.', 'The model reads the source text and writes in your site’s voice.'), body: L('Συνήθως 30–40 δευτερόλεπτα.', 'Usually 30–40 seconds.'), tags: [], checked: false, note: '' });
     link(id);
     S.tab = 'drafts'; S.current = null; render();
     setTimeout(function () {
       var d = draft(id); if (!d) return;
       d.status = 'pending';
       d.lead = title + '.';
-      d.body = 'Γραμμένο από «' + esc(src) + '» με δικά σας λόγια, στο ύφος του site. Κάθε όνομα και κάθε αριθμός ελέγχθηκε με την πηγή.';
-      d.alts = [title.split(',')[0] + ': τι αλλάζει', 'Όσα πρέπει να ξέρετε: ' + title.split(',')[0].toLowerCase()];
+      d.body = EN ? 'Written from “' + esc(src) + '” in your own words, in your site’s voice. Every name and every number was checked against the source.' : 'Γραμμένο από «' + esc(src) + '» με δικά σας λόγια, στο ύφος του site. Κάθε όνομα και κάθε αριθμός ελέγχθηκε με την πηγή.';
+      d.alts = EN ? [title.split(',')[0] + ': what changes', 'What you need to know: ' + title.split(',')[0].toLowerCase()] : [title.split(',')[0] + ': τι αλλάζει', 'Όσα πρέπει να ξέρετε: ' + title.split(',')[0].toLowerCase()];
       d.tags = [src.split(' · ').pop()];
       render();
     }, reduce ? 400 : 2600);
@@ -169,7 +202,7 @@
     if (reduce) return;
     var t = document.createElement('div');
     t.className = 'a-toast';
-    t.innerHTML = '<span class="a-lv hot">Έκτακτο</span><b>' + esc(b.title) + '</b><small>' + b.n + ' ανεξάρτητες πηγές</small>';
+    t.innerHTML = '<span class="a-lv hot">' + L('Έκτακτο', 'Breaking') + '</span><b>' + esc(b.title) + '</b><small>' + b.n + L(' ανεξάρτητες πηγές', ' independent sources') + '</small>';
     t.addEventListener('click', function () { S.tab = 'breaking'; S.current = null; render(); t.remove(); });
     desk.appendChild(t);
     setTimeout(function () { t.classList.add('out'); }, 5200);
@@ -184,12 +217,12 @@
     if (t.hasAttribute('data-research')) { var f2 = S.feed.filter(function (x) { return x.id === +t.getAttribute('data-research'); })[0]; if (f2) research(f2.text, f2.src); return; }
     if (t.hasAttribute('data-gap')) { var g = S.gaps.filter(function (x) { return x.id === t.getAttribute('data-gap'); })[0]; if (g) write(g.title, g.src, function (id) { g.draft = id; }); return; }
     if (t.hasAttribute('data-gapr')) { var g2 = S.gaps.filter(function (x) { return x.id === t.getAttribute('data-gapr'); })[0]; if (g2) research(g2.title, g2.src); return; }
-    if (t.hasAttribute('data-angle')) { var r = S.research; write(angleOf(r.title), 'Έρευνα', function (id) { r.draft = id; }); return; }
+    if (t.hasAttribute('data-angle')) { var r = S.research; write(angleOf(r.title), L('Έρευνα', 'Research'), function (id) { r.draft = id; }); return; }
     var d = draft(S.current); if (!d) return;
     if (t.hasAttribute('data-alt')) { var i = +t.getAttribute('data-alt'), old = d.title; d.title = d.alts[i]; d.alts[i] = old; render(); return; }
     var act = t.getAttribute('data-act');
-    if (act === 'approve') { d.status = 'approved'; d.note = 'Στο WordPress ως προσχέδιο στις ' + now() + '. Τη δημοσίευση την πατάει ο επιμελητής.'; }
-    if (act === 'reject') { d.status = 'rejected'; d.note = 'Στον κάδο για 30 ημέρες. Το θέμα μένει στη Ροή.'; }
+    if (act === 'approve') { d.status = 'approved'; d.note = L('Στο WordPress ως προσχέδιο στις ', 'In WordPress as a draft at ') + now() + L('. Τη δημοσίευση την πατάει ο επιμελητής.', '. The editor presses publish.'); }
+    if (act === 'reject') { d.status = 'rejected'; d.note = L('Στον κάδο για 30 ημέρες. Το θέμα μένει στη Ροή.', 'In the bin for 30 days. The story stays in the Feed.'); }
     if (act === 'restore') { d.status = 'pending'; d.note = ''; }
     render();
   });

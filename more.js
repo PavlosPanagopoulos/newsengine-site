@@ -1,5 +1,9 @@
 /* Σε υπολογιστή η σελίδα έχει zoom .93 (site.css): το getBoundingClientRect μετρά στην οθόνη,
    ενώ οι τιμές CSS μέσα στη σελίδα είναι πριν από το zoom· γι' αυτό διαιρούμε με το zoom. */
+/* Η γλώσσα της σελίδας: <html lang="en"> για τις αγγλικές σελίδες (en/). */
+var NE_EN = document.documentElement.lang === 'en';
+function neL(el, en) { return NE_EN ? en : el; }
+
 function neZoom(el) {
   if (el && typeof el.currentCSSZoom === 'number' && el.currentCSSZoom > 0) return el.currentCSSZoom;
   var z = parseFloat(getComputedStyle(document.documentElement).zoom); return z > 0 && isFinite(z) ? z : 1;
@@ -278,14 +282,24 @@ function neZoom(el) {
   var srcs = fs.querySelectorAll('.fs-srcs span'), pkt = fs.querySelector('.fs-pkt');
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var PEN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
-  var BASE = [
+  var BASE = NE_EN ? [
+    ['09:31', 'Diavgeia', 'Region of Thessaly', '€412,000 approved for the regional road network', ''],
+    ['09:20', '', 'University of Thessaly', 'New master’s programme in Agricultural Economics', ''],
+    ['09:12', '', 'Larissa Water Utility', 'Water main replacement starts on Papanastasiou Street', ''],
+    ['09:05', 'Press release', 'Thessaly Police', 'Traffic changes for Sunday’s parade', ''],
+    ['08:58', '', 'Ephorate of Antiquities', 'Free entry to the Ancient Theatre on Sunday', '']
+  ] : [
     ['09:31', 'Διαύγεια', 'Περιφέρεια Θεσσαλίας', 'Εγκρίθηκαν 412.000 ευρώ για το επαρχιακό οδικό δίκτυο', ''],
     ['09:20', '', 'Πανεπιστήμιο Θεσσαλίας', 'Νέο μεταπτυχιακό στην Αγροτική Οικονομία', ''],
     ['09:12', '', 'ΔΕΥΑ Λάρισας', 'Ξεκινά η αντικατάσταση αγωγού στην οδό Παπαναστασίου', ''],
     ['09:05', 'Δελτίο τύπου', 'Αστυνομία Θεσσαλίας', 'Κυκλοφοριακές ρυθμίσεις για την παρέλαση της Κυριακής', ''],
     ['08:58', '', 'Εφορεία Αρχαιοτήτων', 'Ελεύθερη είσοδος στο Αρχαίο Θέατρο την Κυριακή', '']
   ];
-  var NEW = [
+  var NEW = NE_EN ? [
+    [3, 'Diavgeia', 'Municipality of Tyrnavos', 'Design contract awarded for the new municipal pool', ''],
+    [4, 'Press release', 'Region of Thessaly', 'Applications open for young farmers', ''],
+    [0, 'News site', 'Latest', 'Grass fire near Tyrnavos', 'Tyrnavos']
+  ] : [
     [3, 'Διαύγεια', 'Δήμος Τυρνάβου', 'Ανατέθηκε η μελέτη για το νέο δημοτικό κολυμβητήριο', ''],
     [4, 'Δελτίο τύπου', 'Περιφέρεια Θεσσαλίας', 'Ανοίγουν οι αιτήσεις για τους νέους αγρότες', ''],
     [0, 'Ειδησεογραφικό site', 'Τελευταία', 'Φωτιά σε χορτολιβαδική έκταση κοντά στον Τύρναβο', 'Τύρναβο']
@@ -294,9 +308,9 @@ function neZoom(el) {
     var hl = kw ? text.replace(kw, '<mark>' + kw + '</mark>') : text;
     var d = document.createElement('div'); d.className = 'fs-it';
     d.innerHTML = '<time>' + time + '</time><div style="min-width:0"><div class="fs-src">' + (kind ? '<b>' + kind + '</b>' : '') + src +
-      (kw ? '<span class="fs-kw">λέξη-κλειδί</span>' : '') + '</div><div class="fs-hl">' + hl + '</div></div>' +
-      '<div class="fs-act"><span class="fs-pen">' + PEN + '</span><span class="fs-res">Έρευνα</span>' +
-      '<span class="fs-state w"><i></i>γράφεται…</span><span class="fs-state d">Προσχέδιο →</span></div>';
+      (kw ? '<span class="fs-kw">' + neL('λέξη-κλειδί', 'keyword') + '</span>' : '') + '</div><div class="fs-hl">' + hl + '</div></div>' +
+      '<div class="fs-act"><span class="fs-pen">' + PEN + '</span><span class="fs-res">' + neL('Έρευνα', 'Research') + '</span>' +
+      '<span class="fs-state w"><i></i>' + neL('γράφεται…', 'writing…') + '</span><span class="fs-state d">' + neL('Προσχέδιο →', 'Draft →') + '</span></div>';
     return d;
   }
   function home() { fs.style.setProperty('--cx', (fs.clientWidth - 46) + 'px'); fs.style.setProperty('--cy', (fs.clientHeight - 46) + 'px'); }
@@ -325,7 +339,7 @@ function neZoom(el) {
     later(t0 + 750, function () {
       chip.classList.remove('send'); pkt.className = 'fs-pkt';
       var olds = list.querySelectorAll('.fs-it.fresh'); for (var i = 0; i < olds.length; i++) olds[i].classList.remove('fresh');
-      var d = row('τώρα', it[1], it[2], it[3], it[4]); d.className = 'fs-it in fresh';
+      var d = row(neL('τώρα', 'now'), it[1], it[2], it[3], it[4]); d.className = 'fs-it in fresh';
       list.insertBefore(d, list.firstChild);
       while (list.children.length > 6) list.removeChild(list.lastChild);
     });
@@ -350,7 +364,7 @@ function neZoom(el) {
   function stop() { running = false; timers.forEach(clearTimeout); timers = []; }
   if (reduce) {
     reset();
-    NEW.forEach(function (it) { list.insertBefore(row('τώρα', it[1], it[2], it[3], it[4]), list.firstChild); });
+    NEW.forEach(function (it) { list.insertBefore(row(neL('τώρα', 'now'), it[1], it[2], it[3], it[4]), list.firstChild); });
     list.firstChild.classList.add('hit', 'done');
     while (list.children.length > 6) list.removeChild(list.lastChild);
     return;
@@ -402,7 +416,8 @@ function neZoom(el) {
   /* «Γράψε» */
   var ds = document.getElementById('ds');
   if (ds) {
-    var T1 = 'Φωτιά κοντά στον Τύρναβο, 18 πυροσβέστες στο σημείο', T2 = 'Φωτιά στον Τύρναβο, ισχυρές δυνάμεις της Πυροσβεστικής';
+    var T1 = neL('Φωτιά κοντά στον Τύρναβο, 18 πυροσβέστες στο σημείο', 'Fire near Tyrnavos, 18 firefighters on the scene'), T2 = neL('Φωτιά στον Τύρναβο, ισχυρές δυνάμεις της Πυροσβεστικής', 'Fire in Tyrnavos, strong fire service presence');
+    var TONE = neL('πιο σύντομο', 'shorter');
     var title = document.getElementById('ds-title'), alt = document.getElementById('ds-alt'), tone = document.getElementById('ds-tone');
     var nEl = document.getElementById('ds-n'), proof = document.getElementById('ds-proof');
     var count = function (k) { return function () { if (nEl) nEl.textContent = String(k); }; };
@@ -414,7 +429,7 @@ function neZoom(el) {
       [6400, function (a) { a.aim('.ds-alts .a2', 30, 14); }],
       [7300, add('pa')], [7500, function (a) { a.el.classList.remove('pa'); title.textContent = T2; alt.textContent = T1; a.el.classList.add('s5'); }],
       [8400, function (a) { a.aim('.ds-tone', 60, 22); }],
-      [9200, function (a) { a.el.classList.add('typing'); typeInto(tone, 'πιο σύντομο', 75); }],
+      [9200, function (a) { a.el.classList.add('typing'); typeInto(tone, TONE, 75); }],
       [10400, function (a) { a.el.classList.remove('typing'); a.aim('.ds-re', null, 24); }],
       [11300, add('pr')], [11500, function (a) { a.el.classList.remove('pr'); a.el.classList.add('s6'); }],
       [12700, add('s7')],
@@ -422,7 +437,7 @@ function neZoom(el) {
       [14300, add('pg')], [14500, function (a) { a.el.classList.remove('pg'); a.el.classList.add('s8'); }],
       [15200, function (a) { a.home(); }]
     ], 18300, function () { title.textContent = T1; alt.textContent = T2; tone.textContent = ''; if (nEl) nEl.textContent = '0'; },
-    function (a) { ['s1', 's2', 's3', 's4', 's5', 's6', 's7', 's8'].forEach(function (c) { a.el.classList.add(c); }); title.textContent = T2; alt.textContent = T1; tone.textContent = 'πιο σύντομο'; if (nEl) nEl.textContent = '4'; if (proof) proof.classList.add('on'); });
+    function (a) { ['s1', 's2', 's3', 's4', 's5', 's6', 's7', 's8'].forEach(function (c) { a.el.classList.add(c); }); title.textContent = T2; alt.textContent = T1; tone.textContent = TONE; if (nEl) nEl.textContent = '4'; if (proof) proof.classList.add('on'); });
   }
 
   /* «Αποδελτίωση»: οι αναφορές έρχονται, «Ανάλυση διάθεσης», η αναφορά σε PDF */
@@ -449,7 +464,9 @@ function neZoom(el) {
   var rs = document.getElementById('rs');
   if (rs) {
     var pipe = document.querySelectorAll('.pipe li'), ph = document.getElementById('rs-ph'), q = document.getElementById('rs-q'), out = document.getElementById('rs-out');
-    var NAMES = ['Διαβάζει', 'Ψάχνει', 'Βρίσκει νέες πλευρές', 'Γράφει', 'Έτοιμο'];
+    var NAMES = NE_EN ? ['Reading', 'Searching', 'Finding new angles', 'Writing', 'Done'] : ['Διαβάζει', 'Ψάχνει', 'Βρίσκει νέες πλευρές', 'Γράφει', 'Έτοιμο'];
+    var QRY = neL('φωτιά Τύρναβος ανακοίνωση Πυροσβεστικής', 'fire Tyrnavos fire service announcement');
+    var OUT = neL('Τύρναβος: η αντιπυρική μελέτη του δήμου και η φωτιά του πρωινού', 'Tyrnavos: the town’s fire-protection study and this morning’s fire');
     function phase(n) {
       return function (a) {
         for (var i = 1; i <= 5; i++) a.el.classList.toggle('p' + i, i === n || (n === 4 && i === 3 && false));
@@ -461,16 +478,16 @@ function neZoom(el) {
     }
     stage(rs, [
       [300, phase(1)],
-      [2700, phase(2)], [2900, function () { typeInto(q, 'φωτιά Τύρναβος ανακοίνωση Πυροσβεστικής', 45); }],
+      [2700, phase(2)], [2900, function () { typeInto(q, QRY, 45); }],
       [4900, add('x1')], [5500, add('x2')], [6100, add('x3')],
       [7000, phase(3)],
       [9300, phase(4)], [9400, function (a) { a.aim('.rs-new', 30, 14); }],
       [10400, add('pr')], [10600, function (a) { a.el.classList.remove('pr'); a.el.classList.add('ch'); }],
-      [11100, function (a) { a.el.classList.add('out'); typeInto(out, 'Τύρναβος: η αντιπυρική μελέτη του δήμου και η φωτιά του πρωινού', 28); }],
+      [11100, function (a) { a.el.classList.add('out'); typeInto(out, OUT, 28); }],
       [12000, function (a) { a.home(); }],
       [13400, function (a) { phase(4)(a); a.el.classList.add('p5'); ph.textContent = NAMES[4]; }]
     ], 17000, function () { q.textContent = ''; out.textContent = ''; ph.textContent = NAMES[0]; for (var j = 0; j < pipe.length; j++) pipe[j].classList.remove('cur'); },
-    function (a) { ['p3', 'p4', 'p5', 'x1', 'x2', 'x3', 'ch', 'out'].forEach(function (c) { a.el.classList.add(c); }); q.textContent = 'φωτιά Τύρναβος ανακοίνωση Πυροσβεστικής'; out.textContent = 'Τύρναβος: η αντιπυρική μελέτη του δήμου και η φωτιά του πρωινού'; ph.textContent = NAMES[4]; });
+    function (a) { ['p3', 'p4', 'p5', 'x1', 'x2', 'x3', 'ch', 'out'].forEach(function (c) { a.el.classList.add(c); }); q.textContent = QRY; out.textContent = OUT; ph.textContent = NAMES[4]; });
   }
 })();
 
@@ -479,8 +496,14 @@ function neZoom(el) {
   var ra = document.getElementById('ra'); if (!ra) return;
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var tl = document.getElementById('ra-tl'), gl = document.getElementById('ra-gl'), cnt = document.getElementById('ra-n'), beam = ra.querySelector('.ra-beam');
-  var PEN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>', WHO = ['Α', 'Β', 'Γ'];
-  var T = [
+  var PEN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>', WHO = NE_EN ? ['A', 'B', 'C'] : ['Α', 'Β', 'Γ'];
+  var T = NE_EN ? [
+    [0, '09:41', 'National road at Tempi closed for works', 2],
+    [1, '09:35', 'Water cut in Agios Thomas on Thursday', 0],
+    [2, '09:28', 'New director at the General Hospital', 3],
+    [0, '09:20', '€412,000 approved for the road network', 0],
+    [1, '09:12', 'Free entry to the Ancient Theatre on Sunday', 0]
+  ] : [
     [0, '09:41', 'Κλειστή η εθνική οδός στα Τέμπη για εργασίες', 2],
     [1, '09:35', 'Διακοπή νερού στον Άγιο Θωμά την Πέμπτη', 0],
     [2, '09:28', 'Νέος διοικητής στο Γενικό Νοσοκομείο', 3],
@@ -496,13 +519,13 @@ function neZoom(el) {
   }
   function row(t) {
     var d = document.createElement('div'); d.className = 'ra-t';
-    d.innerHTML = '<i class="w' + t[0] + '">' + WHO[t[0]] + '</i><time>' + t[1] + '</time><span>' + t[2] + '</span><em>' + (t[3] ? 'λείπει' : '✓ το έχετε') + '</em>';
+    d.innerHTML = '<i class="w' + t[0] + '">' + WHO[t[0]] + '</i><time>' + t[1] + '</time><span>' + t[2] + '</span><em>' + (t[3] ? neL('λείπει', 'missing') : neL('✓ το έχετε', '✓ you have it')) + '</em>';
     return d;
   }
   function gap(t) {
     var d = document.createElement('div'); d.className = 'ra-g';
-    d.innerHTML = '<b>' + t[2] + '</b><small>' + t[3] + ' το έχουν</small><div class="ra-act"><span class="ra-pen">' + PEN + '</span><span class="ra-res">Έρευνα</span>' +
-      '<span class="ra-st w"><i></i>γράφεται…</span><span class="ra-st d">Προσχέδιο →</span></div>';
+    d.innerHTML = '<b>' + t[2] + '</b><small>' + t[3] + neL(' το έχουν', ' have it') + '</small><div class="ra-act"><span class="ra-pen">' + PEN + '</span><span class="ra-res">' + neL('Έρευνα', 'Research') + '</span>' +
+      '<span class="ra-st w"><i></i>' + neL('γράφεται…', 'writing…') + '</span><span class="ra-st d">' + neL('Προσχέδιο →', 'Draft →') + '</span></div>';
     return d;
   }
   function setN(n) { cnt.textContent = n; cnt.classList.remove('bump'); void cnt.offsetWidth; cnt.classList.add('bump'); }
