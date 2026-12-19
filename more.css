@@ -393,9 +393,32 @@
 @media (prefers-reduced-motion:reduce){.ra *,.ra .st-cur{animation:none!important;transition:none!important}}
 
 /* ---------- η οθόνη-δείγμα όπως η εφαρμογή σήμερα (16/12/2026): ολόκληρη, χωρίς κόψιμο ---------- */
-.hero-stack{display:flex;flex-direction:column;gap:64px}
-.hero-top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px;align-items:end}
-.hero-top .lede{margin-top:0}
+.hero-stack{display:flex;flex-direction:column;gap:40px}
+/* το κείμενο αριστερά, κάτω από τον τίτλο· τα κουμπιά δεξιά στην ίδια γραμμή (Παύλος, 19/12) */
+.hero{padding-top:60px}
+.hero-top{display:flex;flex-direction:column;gap:26px}
+.hero-top h1 .rot{display:grid;width:max-content}
+.hero-top>div:last-child{display:flex;align-items:flex-end;justify-content:space-between;gap:28px 48px;flex-wrap:wrap}
+.hero-top .lede{margin-top:0;max-width:34em}
+.hero-top .ctas{margin-top:0;flex:none}
+/* νέα είδηση στη Ροή: οι άλλες γλιστρούν κάτω, η νέα φωτίζεται για λίγο */
+.hero #feed>.a-it{position:relative}
+.hero #feed>.a-it.new{animation:drop .6s cubic-bezier(.23,1,.32,1),it-flash 3.2s cubic-bezier(.23,1,.32,1)}
+.hero #feed>.a-it.new::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:#E23A50;transform-origin:top;animation:it-bar 3.2s cubic-bezier(.23,1,.32,1) forwards}
+.hero #feed>.a-it.new mark{animation:it-mark 1.6s .35s cubic-bezier(.23,1,.32,1) backwards}
+@keyframes it-flash{0%,25%{background:#FDEFF1}100%{background:#FFF}}
+@keyframes it-bar{0%,40%{opacity:1}100%{opacity:0}}
+@keyframes it-mark{from{background-size:0 100%;box-shadow:0 0 0 4px rgba(234,180,40,.35)}to{box-shadow:0 0 0 0 rgba(234,180,40,0)}}
+/* ο κέρσορας που δείχνει μόνος του «Γράψε» → προσχέδιο, ως το πρώτο κλικ του επισκέπτη */
+.a-cur{position:absolute;left:0;top:0;z-index:6;width:26px;height:26px;pointer-events:none;opacity:0;
+  transition:transform .95s cubic-bezier(.65,0,.35,1),opacity .35s;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
+.a-cur svg{width:100%;height:100%;display:block;transition:scale .14s cubic-bezier(.23,1,.32,1)}
+.a-cur.on{opacity:1}
+.a-cur.press svg{scale:.82}
+.a-cur::after{content:"";position:absolute;left:-9px;top:-9px;width:24px;height:24px;border-radius:50%;border:2px solid #E23A50;opacity:0;scale:.4}
+.a-cur.press::after{animation:cur-ring .55s cubic-bezier(.23,1,.32,1)}
+@keyframes cur-ring{from{opacity:.9;scale:.4}to{opacity:0;scale:1.6}}
+.hero .a-pen.hit,.hero .a-dl.hit,.app-menu button.hit{scale:.94;transition:scale .14s cubic-bezier(.23,1,.32,1)}
 .hero .app{grid-template-columns:236px minmax(0,1fr);height:auto;font-size:15px}
 .app-nav{background:#0F1012;padding:18px 12px 14px;gap:2px}
 .app-logo{padding:2px 8px 14px;gap:11px}
@@ -637,9 +660,9 @@
 
 /* ---------- hero: λέξη που αλλάζει ---------- */
 .rot{display:inline-grid;vertical-align:top;color:#E8566A;font-weight:600}
-.rot>span{grid-area:1/1;opacity:0;transform:translateY(.45em) rotateX(-70deg);transform-origin:50% 100%;transition:opacity .5s,transform .6s cubic-bezier(.2,.9,.2,1.1);white-space:nowrap}
-.rot>span.on{opacity:1;transform:none}
-.rot>span.out{opacity:0;transform:translateY(-.45em) rotateX(70deg)}
+.rot>span{grid-area:1/1;opacity:0;transform:translateY(.32em);filter:blur(10px);transition:opacity .55s cubic-bezier(.23,1,.32,1),transform .7s cubic-bezier(.23,1,.32,1),filter .55s cubic-bezier(.23,1,.32,1);white-space:nowrap}
+.rot>span.on{opacity:1;transform:none;filter:none}
+.rot>span.out{opacity:0;transform:translateY(-.24em);filter:blur(10px);transition-duration:.4s}
 .hero h1{perspective:600px}
 
 /* ---------- πριν και μετά ---------- */
@@ -917,6 +940,9 @@
   .ba-cue,.ba-switch button::after{animation:none!important}
   .vs,.vs *{transition:none!important;animation:none!important}
   .app.try .a-pen{animation:none!important}
+  .a-cur{display:none}
+  .hero #feed>.a-it.new,.hero #feed>.a-it.new::before,.hero #feed>.a-it.new mark{animation:none!important}
+  .rot>span{filter:none}
   .ba-chip,.ba-mess,.m-colon,.grid-lines,.research .beam,.caret,.a-lv.hot::before,.toast-demo .dot{animation:none!important}
   .frame.in-tilt{transform:none}
   .frame.rv.pre{clip-path:none!important;filter:none!important}

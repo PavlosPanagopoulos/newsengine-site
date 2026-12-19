@@ -272,7 +272,10 @@ function neZoom(el) {
   var app = document.querySelector('.app');
   if (!app) return;
   app.classList.add('try');
-  app.addEventListener('click', function () { app.classList.remove('try'); }, { once: true });
+  app.addEventListener('click', function off(e) {
+    if (!e.isTrusted) return;
+    app.classList.remove('try'); app.removeEventListener('click', off);
+  });
 })();
 
 /* «Ροή»: οι πηγές στέλνουν, η λέξη-κλειδί ξεχωρίζει, pop-up, «Γράψε». */

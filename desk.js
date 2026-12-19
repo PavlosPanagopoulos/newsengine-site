@@ -170,8 +170,18 @@
     if (S.tab === 'feed') {
       var feed = document.getElementById('feed');
       if (feed) {
+        var kids = Array.prototype.slice.call(feed.children), tops = kids.map(function (k) { return k.offsetTop; });
         feed.insertAdjacentHTML('afterbegin', itemHtml(item, true));
         while (feed.children.length > 8) feed.removeChild(feed.lastChild);
+        /* FLIP: όσες ήταν ήδη εκεί γλιστρούν κάτω αντί να πηδούν */
+        kids.forEach(function (k, i) {
+          if (!k.parentNode) return;
+          var dy = tops[i] - k.offsetTop; if (!dy) return;
+          k.style.transition = 'none'; k.style.transform = 'translateY(' + dy + 'px)';
+          requestAnimationFrame(function () { requestAnimationFrame(function () {
+            k.style.transition = 'transform .6s cubic-bezier(.23,1,.32,1)'; k.style.transform = '';
+          }); });
+        });
       }
     }
   }
@@ -244,6 +254,63 @@
     /* το έκτακτο φαίνεται αμέσως πάνω στο hero, και ξανά κάθε λίγο */
     setTimeout(function () { popup(S.breaking[0]); }, 1400);
     setInterval(function () { if (!document.hidden) popup(S.breaking[0]); }, 15000);
+    tour();
+  }
+
+  /* Ξενάγηση: ένας κέρσορας πατά «Γράψε» στην πιο νέα είδηση, ανοίγει το προσχέδιο και γυρίζει στη Ροή.
+     Σταματά για πάντα με το πρώτο κλικ του επισκέπτη μέσα στην εφαρμογή. */
+  function tour() {
+    var cur = document.createElement('i'), touched = false, seen = false, busy = false;
+    cur.className = 'a-cur'; cur.setAttribute('aria-hidden', 'true');
+    cur.innerHTML = '<svg viewBox="0 0 24 24"><path d="M5 3l14 8-6.2 1.6L9.6 19z" fill="#FFF" stroke="#15171C" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+    desk.appendChild(cur);
+    desk.addEventListener('pointerdown', function () { touched = true; cur.classList.remove('on'); }, true);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { seen = es[0].isIntersecting; }, { threshold: .35 }).observe(desk);
+    } else seen = true;
+    function k() { var w = desk.offsetWidth; return w ? desk.getBoundingClientRect().width / w : 1; }
+    function place(x, y, jump) {
+      if (jump) cur.style.transition = 'none';
+      cur.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+      if (jump) { cur.offsetWidth; cur.style.transition = ''; }
+    }
+    function aim(el) {
+      var r = el.getBoundingClientRect(), s = desk.getBoundingClientRect(), z = k();
+      place((r.left - s.left + r.width * .5) / z, (r.top - s.top + r.height * .55) / z);
+    }
+    function press(el, then) {
+      cur.classList.add('press'); el.classList.add('hit');
+      setTimeout(function () { cur.classList.remove('press'); el.classList.remove('hit'); el.click(); if (then) then(); }, 220);
+    }
+    function run(list) {
+      if (!list.length) { busy = false; return; }
+      var s = list.shift();
+      setTimeout(function () {
+        if (touched) { cur.classList.remove('on'); busy = false; return; }
+        s.fn(); run(list);
+      }, s.wait);
+    }
+    function find(sel) { return desk.querySelector(sel); }
+    function start() {
+      if (touched) return;
+      if (busy || document.hidden || !seen || S.tab !== 'feed') return;
+      var pen = find('#feed .a-pen'); if (!pen) return;
+      busy = true;
+      place(desk.offsetWidth * .62, desk.offsetHeight * .9, true);
+      cur.classList.add('on');
+      run([
+        { wait: 80, fn: function () { var p = find('#feed .a-pen'); if (p) aim(p); } },
+        { wait: 1050, fn: function () { var p = find('#feed .a-pen'); if (p) press(p); } },
+        { wait: 700, fn: function () { var d = find('.a-dl'); if (d) aim(d); } },
+        { wait: 2600, fn: function () { var d = find('.a-dl'); if (d) press(d); } },
+        { wait: 1200, fn: function () { var a = find('.a-alts button'); if (a) aim(a); } },
+        { wait: 2600, fn: function () { var f = find('.app-menu [data-tab=feed]'); if (f) aim(f); } },
+        { wait: 1000, fn: function () { var f = find('.app-menu [data-tab=feed]'); if (f) press(f, function () { S.drafts = S.drafts.slice(0, 6); }); } },
+        { wait: 700, fn: function () { cur.classList.remove('on'); } }
+      ]);
+    }
+    setTimeout(start, 6200);
+    setInterval(start, 21000);
   }
 
   var nav = document.querySelector('.nav');
