@@ -483,6 +483,34 @@
   .hero #feed>.a-it:nth-child(n+4){display:none}
   .hero #feed>.a-it:nth-child(3){border-bottom:0}
 }
+/* ---------- η ιστορία της εφαρμογής στο hero (19/12): ομαλές αλλαγές οθόνης, προσχέδιο που χτίζεται ---------- */
+#panel.swap>*{animation:panel-in .34s cubic-bezier(.23,1,.32,1)}
+@keyframes panel-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.app-menu button.on::before{animation:ind-in .32s cubic-bezier(.23,1,.32,1)}
+@keyframes ind-in{from{transform:scaleY(0)}to{transform:none}}
+.app-menu .n.bump{animation:bump .45s cubic-bezier(.23,1,.32,1)}
+@keyframes bump{0%{transform:scale(1)}35%{transform:scale(1.5);color:#FF8796}100%{transform:scale(1)}}
+.app-menu .n{display:inline-block}
+.a-dl:has(.a-st.writing){background:linear-gradient(100deg,#FFF 20%,#EEF2FC 45%,#FFF 70%) 0 0/250% 100%;animation:shimmer 1.3s linear infinite}
+@keyframes shimmer{from{background-position:100% 0}to{background-position:-150% 0}}
+.a-st.pop{animation:bump .5s cubic-bezier(.23,1,.32,1);display:inline-block}
+.a-dv.fresh>*{animation:panel-in .5s cubic-bezier(.23,1,.32,1) backwards}
+.a-dv.fresh>:nth-child(2){animation-delay:.05s}.a-dv.fresh>:nth-child(3){animation-delay:.12s}.a-dv.fresh>:nth-child(4){animation-delay:.3s}
+.a-dv.fresh>:nth-child(5){animation-delay:.42s}.a-dv.fresh>:nth-child(6){animation-delay:.56s}.a-dv.fresh>:nth-child(7){animation-delay:.7s}
+.a-dv.fresh>:nth-child(8){animation-delay:.84s}.a-dv.fresh>:nth-child(9){animation-delay:.96s}.a-dv.fresh>:nth-child(n+10){animation-delay:1.08s}
+.a-dv.fresh h5{animation:type-in .8s .12s cubic-bezier(.23,1,.32,1) backwards}
+@keyframes type-in{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.a-dv h5{transition:color .3s}
+.a-dv .a-note{animation:panel-in .4s cubic-bezier(.23,1,.32,1)}
+.a-sent{position:absolute;left:50%;bottom:18px;z-index:5;display:flex;align-items:center;gap:9px;padding:10px 16px;border-radius:999px;background:#15171C;color:#F2EFE8;font-size:13.5px;font-weight:500;white-space:nowrap;
+  box-shadow:0 18px 40px -12px rgba(0,0,0,.55);transform:translateX(-50%);animation:sent-in .45s cubic-bezier(.23,1,.32,1);transition:opacity .4s,transform .4s cubic-bezier(.23,1,.32,1)}
+.a-sent i{width:18px;height:18px;border-radius:50%;background:#2F7D4F;display:grid;place-items:center;flex:none}
+.a-sent i::after{content:"";width:7px;height:4px;border-left:2px solid #FFF;border-bottom:2px solid #FFF;transform:translateY(-1px) rotate(-45deg)}
+.a-sent.out{opacity:0;transform:translateX(-50%) translateY(10px)}
+@keyframes sent-in{from{opacity:0;transform:translateX(-50%) translateY(14px) scale(.96)}to{opacity:1;transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){
+  #panel.swap>*,.app-menu button.on::before,.app-menu .n.bump,.a-dl:has(.a-st.writing),.a-st.pop,.a-dv.fresh>*,.a-dv.fresh h5,.a-dv .a-note{animation:none!important}
+}
 /* ---------- το hero όπως πριν (Παύλος, 19/12): κείμενο αριστερά, η εφαρμογή δεξιά ---------- */
 @media (min-width:981px){.hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:56px;align-items:center}}
 .hero-grid .lede{margin-top:28px}
@@ -1042,3 +1070,84 @@ html,body{overflow-x:clip}
   .ms-toast{left:10px;right:10px;top:66px;bottom:auto}
 }
 @media (prefers-reduced-motion:reduce){.ms *,.ms .st-cur{animation:none!important;transition:none!important}}
+
+/* «Το έκτακτο, πρώτοι»: ζωντανή οθόνη «Έκτακτα» */
+.bs{height:560px;background:#F5F4F1}
+.bs-top{height:64px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 20px;background:#FFF;border-bottom:1px solid #E7E4DD}
+.bs-top>span{display:flex;flex-direction:column;min-width:0}
+.bs-top small{font-size:12px;color:#77756F}
+.bs-top b{font-weight:500;font-size:19px;line-height:1.2}
+.bs-list{margin:14px;height:calc(100% - 64px - 28px);box-sizing:border-box;overflow:hidden;background:#FFF;border:1px solid #E7E4DD;border-radius:10px;padding:0 18px}
+.bs-row{position:relative;display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:12px;margin:0 -18px;padding:14px 18px;border-bottom:1px solid #EFEDE8}
+.bs-row time{font-size:13px;color:#77756F;font-variant-numeric:tabular-nums;padding-top:1px}
+.bs-row>div{min-width:0}
+.bs-row .lv{display:flex;align-items:center;gap:6px;font-size:12.5px;color:#77756F;white-space:nowrap}
+.bs-row .lv i{width:7px;height:7px;border-radius:50%;background:#B7862A;flex:none}
+.bs-row .lv .p{color:#9A6A12}
+.bs-row .lv .b{display:none;color:#C21F34;font-weight:600}
+.bs-h{display:block;margin-top:4px;font-weight:500;font-size:15px;line-height:1.35;color:#15171C;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bs-row .src{display:block;margin-top:4px;font-size:12.5px;color:#77756F}
+
+/* το νέο γεγονός μπαίνει στην κορυφή */
+.bs-row.nw{max-height:0;padding-top:0;padding-bottom:0;opacity:0;border-bottom-color:transparent;transition:max-height .6s cubic-bezier(.23,1,.32,1),padding .6s cubic-bezier(.23,1,.32,1),opacity .4s,background-color 1.6s ease-out}
+.bs.e1 .nw{max-height:220px;padding-top:14px;padding-bottom:16px;opacity:1;border-bottom-color:#EFEDE8;animation:bs-flash 2.6s ease-out}
+@keyframes bs-flash{0%,25%{background:#FCEFF1}100%{background:transparent}}
+.bs-row.nw::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:0 2px 2px 0;background:#C21F34;transform:scaleY(0);transition:transform .5s cubic-bezier(.23,1,.32,1)}
+.bs.hot .nw::before{transform:none}
+.bs.hot .nw .lv .p{display:none}
+.bs.hot .nw .lv .b{display:inline}
+.bs.hot .nw .lv i{background:#C21F34;animation:pulse 1.4s infinite}
+
+/* οι ανεξάρτητες πηγές μετράνε */
+.bs-n{color:#9A6A12}
+.bs-n b{display:inline-block;font-weight:600;font-variant-numeric:tabular-nums}
+.bs-n b.bump{animation:bs-bump .45s cubic-bezier(.23,1,.32,1)}
+@keyframes bs-bump{from{transform:scale(1.6);color:#C21F34}}
+.bs-n .many{display:none}
+.bs.n2 .bs-n{color:#55585F}
+.bs.n2 .bs-n .one{display:none}
+.bs.n2 .bs-n .many{display:inline}
+
+/* «Γράψε» */
+.bs-acts{display:flex;gap:8px;margin-top:10px}
+.bs-go,.bs-re{height:34px;padding:0 12px;border-radius:7px;font-size:13px;font-weight:500;display:inline-flex;align-items:center;gap:7px;white-space:nowrap;transition:scale .15s,background-color .3s}
+.bs-go{background:#C21F34;color:#FFF}
+.bs-re{border:1px solid #DAD6CD;background:#FFF;color:#2B2E35}
+.bs.pg .bs-go{scale:.94}
+.bs-go i{display:none;width:11px;height:11px;border-radius:50%;border:2px solid #FFF;border-right-color:transparent;animation:ms-spin .8s linear infinite}
+.bs-go .t2,.bs-go .t3{display:none}
+.bs.wr .bs-go i,.bs.wr .bs-go .t2{display:inline-block}
+.bs.wr .bs-go .t1{display:none}
+.bs.done .bs-go{background:#2F7D4F}
+.bs.done .bs-go i,.bs.done .bs-go .t1,.bs.done .bs-go .t2{display:none}
+.bs.done .bs-go .t3{display:inline}
+
+/* το pop-up του browser */
+.bs-pop{position:absolute;top:76px;right:16px;z-index:5;width:340px;display:grid;grid-template-columns:34px minmax(0,1fr);gap:2px 12px;padding:14px 16px;background:#FFF;border-radius:12px;box-shadow:0 22px 44px -14px rgba(21,23,28,.4),0 0 0 1px rgba(21,23,28,.07);opacity:0;transform:translateX(28px);transition:opacity .3s,transform .55s cubic-bezier(.23,1,.32,1);pointer-events:none}
+.bs.pop .bs-pop{opacity:1;transform:none}
+.bs-pop .ic{grid-row:1/span 3;width:34px;height:34px}
+.bs-pop .ic svg{width:100%;height:100%;display:block}
+.bs-pop small{font-size:12px;color:#77756F}
+.bs-pop b{font-weight:600;font-size:14px;line-height:1.35;color:#15171C}
+.bs-pop span:last-child{font-size:12.5px;color:#55585F}
+
+/* «Το προσχέδιο είναι έτοιμο» */
+.bs-toast{position:absolute;left:28px;bottom:28px;z-index:5;display:flex;gap:10px;align-items:center;padding:10px 14px;background:#15171C;color:#ECE9E2;border-radius:9px;font-size:13px;box-shadow:0 10px 30px rgba(21,23,28,.25);opacity:0;transform:translateY(8px);transition:opacity .35s,transform .45s cubic-bezier(.23,1,.32,1)}
+.bs-toast b{font-weight:600;color:#FFF}
+.bs-toast i{font-style:normal;font-weight:700;font-size:12px;width:22px;height:22px;border-radius:50%;background:#2F7D4F;color:#FFF;display:grid;place-items:center;flex:none}
+.bs.done .bs-toast{opacity:1;transform:none}
+
+@media (max-width:640px){
+  .bs{height:600px}
+  .bs-top{height:56px;padding:0 14px}
+  .bs-top small{display:none}
+  .bs-top b{font-size:16px}
+  .bs-list{margin:10px;height:calc(100% - 56px - 20px);padding:0 12px}
+  .bs-row{grid-template-columns:minmax(0,1fr);margin:0 -12px;padding:12px}
+  .bs-row time{display:none}
+  .bs.e1 .nw{padding-top:12px;padding-bottom:14px}
+  .bs-h{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+  .bs-pop{left:10px;right:10px;width:auto;top:64px}
+  .bs-toast{left:10px;right:10px;bottom:10px}
+}
+@media (prefers-reduced-motion:reduce){.bs *,.bs .st-cur{animation:none!important;transition:none!important}}

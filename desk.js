@@ -104,7 +104,12 @@
       navs[n].classList.toggle('on', on);
       if (navs[n].getAttribute('role') === 'tab') navs[n].setAttribute('aria-selected', on ? 'true' : 'false');
     }
-    var c = document.getElementById('n-drafts'); if (c) c.textContent = pending ? String(pending) : '';
+    var c = document.getElementById('n-drafts');
+    if (c) {
+      var txt = pending ? String(pending) : '';
+      if (c.textContent !== txt && c.textContent !== '') { c.classList.remove('bump'); c.offsetWidth; c.classList.add('bump'); }
+      c.textContent = txt;
+    }
   }
   function draftView(d) {
     var alts = d.alts.length ? '<div class="a-alts"><span>' + L('Άλλοι τίτλοι', 'Other headlines') + '</span>' + d.alts.map(function (a, i) { return '<button type="button" data-alt="' + i + '">' + esc(a) + '</button>'; }).join('') + '</div>' : '';
@@ -161,6 +166,12 @@
       html = '<div class="a-body">' + (S.research ? researchView() : '<div class="a-empty">' + L('Πατήστε «Έρευνα» σε μια είδηση της Ροής.', 'Press “Research” on a story in the Feed.') + '</div>') + '</div>';
     }
     panel.innerHTML = html;
+    var key = S.tab + ':' + (S.current || '');
+    if (key !== S.lastKey) { S.lastKey = key; panel.classList.remove('swap'); panel.offsetWidth; panel.classList.add('swap'); }
+    if (S.tab === 'drafts' && S.current) {
+      var od = draft(S.current), dv = panel.querySelector('.a-dv');
+      if (od && dv && od.status === 'pending' && !od.shown) { od.shown = true; dv.classList.add('fresh'); }
+    }
   }
   function addItem() {
     var q = queue[S.qi % queue.length]; S.qi++;
@@ -198,6 +209,7 @@
       d.alts = EN ? [title.split(',')[0] + ': what changes', 'What you need to know: ' + title.split(',')[0].toLowerCase()] : [title.split(',')[0] + ': τι αλλάζει', 'Όσα πρέπει να ξέρετε: ' + title.split(',')[0].toLowerCase()];
       d.tags = [src.split(' · ').pop()];
       render();
+      var st = panel.querySelector('.a-dl .a-st.pending'); if (st) st.classList.add('pop');
     }, reduce ? 400 : 2600);
   }
   function research(title, src) {
@@ -207,6 +219,15 @@
       if (!S.research || S.research.step >= 4) return;
       setTimeout(function () { S.research.step++; if (S.tab === 'research') render(); tick(); }, reduce ? 150 : 900);
     })();
+  }
+  function sent() {
+    if (reduce) return;
+    var t = document.createElement('div');
+    t.className = 'a-sent';
+    t.innerHTML = '<i></i>' + L('Στάλθηκε στο WordPress ως προσχέδιο', 'Sent to WordPress as a draft');
+    desk.appendChild(t);
+    setTimeout(function () { t.classList.add('out'); }, 2600);
+    setTimeout(function () { t.remove(); }, 3100);
   }
   function popup(b) {
     if (reduce) return;
@@ -231,7 +252,7 @@
     var d = draft(S.current); if (!d) return;
     if (t.hasAttribute('data-alt')) { var i = +t.getAttribute('data-alt'), old = d.title; d.title = d.alts[i]; d.alts[i] = old; render(); return; }
     var act = t.getAttribute('data-act');
-    if (act === 'approve') { d.status = 'approved'; d.note = L('Στο WordPress ως προσχέδιο στις ', 'In WordPress as a draft at ') + now() + L('. Τη δημοσίευση την πατάει ο επιμελητής.', '. The editor presses publish.'); }
+    if (act === 'approve') { sent(); d.status = 'approved'; d.note = L('Στο WordPress ως προσχέδιο στις ', 'In WordPress as a draft at ') + now() + L('. Τη δημοσίευση την πατάει ο επιμελητής.', '. The editor presses publish.'); }
     if (act === 'reject') { d.status = 'rejected'; d.note = L('Στον κάδο για 30 ημέρες. Το θέμα μένει στη Ροή.', 'In the bin for 30 days. The story stays in the Feed.'); }
     if (act === 'restore') { d.status = 'pending'; d.note = ''; }
     render();
@@ -298,19 +319,23 @@
       busy = true;
       place(desk.offsetWidth * .62, desk.offsetHeight * .9, true);
       cur.classList.add('on');
+      function at(sel, then) { return function () { var el = find(sel); if (el) then(el); }; }
       run([
-        { wait: 80, fn: function () { var p = find('#feed .a-pen'); if (p) aim(p); } },
-        { wait: 1050, fn: function () { var p = find('#feed .a-pen'); if (p) press(p); } },
-        { wait: 700, fn: function () { var d = find('.a-dl'); if (d) aim(d); } },
-        { wait: 2600, fn: function () { var d = find('.a-dl'); if (d) press(d); } },
-        { wait: 1200, fn: function () { var a = find('.a-alts button'); if (a) aim(a); } },
-        { wait: 2600, fn: function () { var f = find('.app-menu [data-tab=feed]'); if (f) aim(f); } },
-        { wait: 1000, fn: function () { var f = find('.app-menu [data-tab=feed]'); if (f) press(f, function () { S.drafts = S.drafts.slice(0, 6); }); } },
-        { wait: 700, fn: function () { cur.classList.remove('on'); } }
+        { wait: 80, fn: at('#feed .a-pen', aim) },
+        { wait: 1000, fn: at('#feed .a-pen', function (el) { press(el); }) },
+        { wait: 650, fn: at('.a-dl', aim) },
+        { wait: 2500, fn: at('.a-dl', function (el) { press(el); }) },
+        { wait: 1700, fn: at('.a-alts button', aim) },
+        { wait: 950, fn: at('.a-alts button', function (el) { press(el); }) },
+        { wait: 900, fn: at('.a-go .go', aim) },
+        { wait: 950, fn: at('.a-go .go', function (el) { press(el); }) },
+        { wait: 2300, fn: at('.app-menu [data-tab=feed]', aim) },
+        { wait: 950, fn: at('.app-menu [data-tab=feed]', function (el) { press(el, function () { S.drafts = S.drafts.slice(0, 6); }); }) },
+        { wait: 600, fn: function () { cur.classList.remove('on'); } }
       ]);
     }
     setTimeout(start, 6200);
-    setInterval(start, 21000);
+    setInterval(start, 24000);
   }
 
   var nav = document.querySelector('.nav');

@@ -463,6 +463,30 @@ function neZoom(el) {
       function (a) { ['i1', 'i2', 'i3', 'i4', 'i5', 'm1', 'm2', 'm3', 'm4', 'm5', 'sum', 'pdf'].forEach(function (c) { a.el.classList.add(c); }); mn.textContent = '5'; });
   }
 
+  /* «Το έκτακτο, πρώτοι»: φτάνει, επιβεβαιώνεται, pop-up, «Γράψε» */
+  var bs = document.getElementById('bs');
+  if (bs) {
+    var bn = document.getElementById('bs-n'), bplan = [];
+    var bcount = function (k) {
+      return function (a) {
+        bn.textContent = String(k); bn.classList.remove('bump'); void bn.offsetWidth; bn.classList.add('bump');
+        if (k > 1) a.el.classList.add('n2');
+      };
+    };
+    bplan.push([700, add('e1')]);
+    [1900, 2500, 3000, 3450].forEach(function (t, i) { bplan.push([t, bcount(i + 2)]); });
+    bplan.push([4000, add('hot')]);
+    bplan.push([4500, add('pop')]);
+    bplan.push([7300, rem('pop')]);
+    bplan.push([7600, function (a) { a.aim('.bs-go', null, 17); }]);
+    bplan.push([8500, add('pg')]);
+    bplan.push([8700, function (a) { a.el.classList.remove('pg'); a.el.classList.add('wr'); }]);
+    bplan.push([10300, function (a) { a.el.classList.remove('wr'); a.el.classList.add('done'); }]);
+    bplan.push([11000, function (a) { a.home(); }]);
+    stage(bs, bplan, 14500, function () { bn.textContent = '1'; bn.classList.remove('bump'); },
+      function (a) { ['e1', 'n2', 'hot', 'done'].forEach(function (c) { a.el.classList.add(c); }); bn.textContent = '5'; });
+  }
+
   /* «Έρευνα» */
   var rs = document.getElementById('rs');
   if (rs) {

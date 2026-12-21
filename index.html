@@ -18,7 +18,7 @@
 <link rel="icon" href="mark.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/ibm-plex-sans-greek.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css?v=10">
-<link rel="stylesheet" href="more.css?v=19">
+<link rel="stylesheet" href="more.css?v=21">
 </head>
 <body>
 <div id="progress" aria-hidden="true"></div>
@@ -350,16 +350,19 @@
         <p>Το newsengine παρακολουθεί Ελλάδα και εξωτερικό χωρίς διάλειμμα. Όταν κάτι σκάει, το βλέπετε σε ένα pop-up, με το πόσοι το επιβεβαιώνουν, πριν το δουν οι άλλοι.</p>
         <div class="toast-demo" aria-hidden="true"><span class="dot"></span><b>Έκτακτο</b><span>Σεισμός ανοιχτά της Σκύρου, αισθητός στη Θεσσαλία</span><small>επιβεβαιώνεται από ανεξάρτητες πηγές</small></div>
       </div>
-      <div class="frame rv hsf in-tilt">
-        <img src="ui/breaking.webp" width="2880" height="1800" alt="Η οθόνη «Έκτακτα»" loading="lazy" decoding="async">
-        <button type="button" class="hs" style="left:82.2%;top:6.3%" data-title="Pop-up" data-text="Ειδοποίηση στον browser μόνο για τα έκτακτα."><i></i></button>
-        <button type="button" class="hs" style="left:59.1%;top:23.1%" data-title="Φίλτρα" data-text="Επίπεδο, γλώσσα, είδος γεγονότος."><i></i></button>
-        <button type="button" class="hs" style="left:30.7%;top:31.2%" data-title="Έκτακτο ή πιθανό έκτακτο" data-text="Δύο επίπεδα, ώστε το pop-up να έρχεται μόνο όταν πρέπει."><i></i></button>
-        <button type="button" class="hs" style="left:35.7%;top:62.9%" data-title="Ανεξάρτητες πηγές" data-text="Πόσα διαφορετικά μέσα το μεταδίδουν. Τα αντίγραφα του ίδιου κειμένου μετρούν μία φορά."><i></i></button>
-        <button type="button" class="hs" style="left:30.3%;top:65.6%" data-title="Όλες οι αναφορές" data-text="Ανοίγει τη λίστα με όσους το έγραψαν."><i></i></button>
-        <span class="lens" aria-hidden="true"></span>
-        <div class="hs-card" hidden><b></b><p></p></div>
-        <button type="button" class="zoom" aria-label="Μεγέθυνση της οθόνης">⤢</button>
+      <div class="frame rv in-tilt st-frame">
+        <div class="bs" id="bs" aria-hidden="true">
+          <div class="bs-top"><span><small>Ελλάδα και εξωτερικό · τελευταίες 24 ώρες</small><b>Έκτακτα</b></span><em class="fs-live"><i></i>τώρα</em></div>
+          <div class="bs-list">
+            <div class="bs-row nw"><time>10:42</time><div><small class="lv"><i></i><span class="p">Πιθανό έκτακτο</span><span class="b">Έκτακτο</span> · Φυσική καταστροφή</small><span class="bs-h">Σεισμός 5,8 Ρίχτερ ανοιχτά της Σκύρου, αισθητός στη Θεσσαλία</span><small class="src"><span class="bs-n"><b id="bs-n">1</b> <span class="one">πηγή · αδιασταύρωτο</span><span class="many">ανεξάρτητες πηγές</span></span></small><span class="bs-acts"><span class="bs-go"><i></i><span class="t1">✎ Γράψε</span><span class="t2">Γράφει</span><span class="t3">✓ Προσχέδιο</span></span><span class="bs-re">Έρευνα</span></span></div></div>
+            <div class="bs-row"><time>10:15</time><div><small class="lv"><i></i><span class="p">Πιθανό έκτακτο</span> · Πολιτική</small><span class="bs-h">Παραίτηση στο υπουργείο μετά τις αποκαλύψεις για τις προμήθειες</span><small class="src">7 ανεξάρτητες πηγές</small></div></div>
+<div class="bs-row"><time>09:52</time><div><small class="lv"><i></i><span class="p">Πιθανό έκτακτο</span> · Δυστύχημα</small><span class="bs-h">Κλειστή η εθνική οδός μετά από κατολίσθηση, εκτροπή της κυκλοφορίας</span><small class="src">2 ανεξάρτητες πηγές</small></div></div>
+<div class="bs-row"><time>09:31</time><div><small class="lv"><i></i><span class="p">Πιθανό έκτακτο</span> · Φυσική καταστροφή</small><span class="bs-h">Πλημμύρισαν δρόμοι στο κέντρο μετά την καταιγίδα της νύχτας</span><small class="src">2 ανεξάρτητες πηγές</small></div></div>
+          </div>
+          <div class="bs-pop"><span class="ic"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#15171C"/><rect x="8" y="9" width="12" height="3" rx="1.5" fill="#F6F3EC"/><rect x="8" y="15" width="16" height="3" rx="1.5" fill="#F6F3EC"/><rect x="8" y="21" width="10" height="3" rx="1.5" fill="#F6F3EC"/><circle cx="24.5" cy="10.5" r="2.5" fill="#C21F34"/></svg></span><small>newsengine · τώρα</small><b>Έκτακτο: Σεισμός 5,8 Ρίχτερ ανοιχτά της Σκύρου, αισθητός στη Θεσσαλία</b><span>5 ανεξάρτητες πηγές</span></div>
+          <div class="bs-toast"><i>✓</i><span><b>Το προσχέδιο είναι έτοιμο,</b> στα Προσχέδια</span></div>
+          <svg class="st-cur" viewBox="0 0 24 24"><path d="M5 3l14 8-6.2 1.6L9.6 19z" fill="#FFF" stroke="#15171C" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        </div>
       </div>
     </div>
 
@@ -473,8 +476,8 @@
 
 <div class="lb" id="lightbox" hidden><button type="button" class="lb-x" aria-label="Κλείσιμο">×</button><div class="lb-in"></div></div>
 
-<script src="desk.js?v=14"></script>
+<script src="desk.js?v=15"></script>
 <script src="motion.js?v=8"></script>
-<script src="more.js?v=13"></script>
+<script src="more.js?v=14"></script>
 </body>
 </html>

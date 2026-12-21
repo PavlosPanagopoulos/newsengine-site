@@ -18,7 +18,7 @@
 <link rel="icon" href="../mark.svg" type="image/svg+xml">
 <link rel="preload" href="../fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../site.css?v=10">
-<link rel="stylesheet" href="../more.css?v=19">
+<link rel="stylesheet" href="../more.css?v=21">
 </head>
 <body>
 <div id="progress" aria-hidden="true"></div>
@@ -350,16 +350,19 @@
         <p>newsengine watches Greece and the world without a break. When something happens, you see it in a pop-up, with how many sources confirm it, before the others do.</p>
         <div class="toast-demo" aria-hidden="true"><span class="dot"></span><b>Breaking</b><span>Earthquake off Skyros, felt in Thessaly</span><small>confirmed by independent sources</small></div>
       </div>
-      <div class="frame rv hsf in-tilt">
-        <img src="../ui/breaking.webp" width="2880" height="1800" alt="The “Breaking” screen" loading="lazy" decoding="async">
-        <button type="button" class="hs" style="left:82.2%;top:6.3%" data-title="Pop-up" data-text="A browser alert for breaking news only."><i></i></button>
-        <button type="button" class="hs" style="left:59.1%;top:23.1%" data-title="Filters" data-text="Level, language, type of event."><i></i></button>
-        <button type="button" class="hs" style="left:30.7%;top:31.2%" data-title="Breaking or possibly breaking" data-text="Two levels, so the pop-up only comes when it should."><i></i></button>
-        <button type="button" class="hs" style="left:35.7%;top:62.9%" data-title="Independent sources" data-text="How many different outlets report it. Copies of the same text count once."><i></i></button>
-        <button type="button" class="hs" style="left:30.3%;top:65.6%" data-title="All mentions" data-text="Opens the list of everyone who wrote it."><i></i></button>
-        <span class="lens" aria-hidden="true"></span>
-        <div class="hs-card" hidden><b></b><p></p></div>
-        <button type="button" class="zoom" aria-label="Enlarge the screen">⤢</button>
+      <div class="frame rv in-tilt st-frame">
+        <div class="bs" id="bs" aria-hidden="true">
+          <div class="bs-top"><span><small>Greece and the world · last 24 hours</small><b>Breaking</b></span><em class="fs-live"><i></i>now</em></div>
+          <div class="bs-list">
+            <div class="bs-row nw"><time>10:42</time><div><small class="lv"><i></i><span class="p">Possibly breaking</span><span class="b">Breaking</span> · Natural disaster</small><span class="bs-h">5.8 earthquake off Skyros, felt in Thessaly</span><small class="src"><span class="bs-n"><b id="bs-n">1</b> <span class="one">source · unconfirmed</span><span class="many">independent sources</span></span></small><span class="bs-acts"><span class="bs-go"><i></i><span class="t1">✎ Write</span><span class="t2">Writing</span><span class="t3">✓ Draft</span></span><span class="bs-re">Research</span></span></div></div>
+            <div class="bs-row"><time>10:15</time><div><small class="lv"><i></i><span class="p">Possibly breaking</span> · Politics</small><span class="bs-h">Ministry resignation after the procurement revelations</span><small class="src">7 independent sources</small></div></div>
+<div class="bs-row"><time>09:52</time><div><small class="lv"><i></i><span class="p">Possibly breaking</span> · Accident</small><span class="bs-h">National road closed after a landslide, traffic diverted</span><small class="src">2 independent sources</small></div></div>
+<div class="bs-row"><time>09:31</time><div><small class="lv"><i></i><span class="p">Possibly breaking</span> · Natural disaster</small><span class="bs-h">Streets flooded in the centre after the overnight storm</span><small class="src">2 independent sources</small></div></div>
+          </div>
+          <div class="bs-pop"><span class="ic"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#15171C"/><rect x="8" y="9" width="12" height="3" rx="1.5" fill="#F6F3EC"/><rect x="8" y="15" width="16" height="3" rx="1.5" fill="#F6F3EC"/><rect x="8" y="21" width="10" height="3" rx="1.5" fill="#F6F3EC"/><circle cx="24.5" cy="10.5" r="2.5" fill="#C21F34"/></svg></span><small>newsengine · now</small><b>Breaking: 5.8 earthquake off Skyros, felt in Thessaly</b><span>5 independent sources</span></div>
+          <div class="bs-toast"><i>✓</i><span><b>The draft is ready,</b> in Drafts</span></div>
+          <svg class="st-cur" viewBox="0 0 24 24"><path d="M5 3l14 8-6.2 1.6L9.6 19z" fill="#FFF" stroke="#15171C" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        </div>
       </div>
     </div>
 
@@ -473,8 +476,8 @@
 
 <div class="lb" id="lightbox" hidden><button type="button" class="lb-x" aria-label="Close">×</button><div class="lb-in"></div></div>
 
-<script src="../desk.js?v=14"></script>
+<script src="../desk.js?v=15"></script>
 <script src="../motion.js?v=8"></script>
-<script src="../more.js?v=13"></script>
+<script src="../more.js?v=14"></script>
 </body>
 </html>
