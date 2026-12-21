@@ -28,6 +28,10 @@
 .pp-list li::before{content:"";width:7px;height:7px;border-radius:2px;background:#C21F34;transform:translateY(-1px)}
 .pp-list li.dim{color:#9A968C}.pp-list li.dim::before{background:#D3CFC6}
 .pp-card .btn{margin-top:auto;justify-content:center}
+.pp-for{margin:-4px 0 0;font-size:15px;line-height:1.45;color:#4A4D55;text-wrap:pretty}
+.pp-card.main .pp-for{color:#C9C5BC}
+.pp-feats li span{display:grid;gap:4px}.pp-feats li b{font-weight:600}
+.pp-feats li small{font-size:14px;line-height:1.45;color:#6E7178}
 
 /* η προτεινόμενη: σκούρα, με κόκκινη γραμμή που «τραβιέται» */
 .pp-card.main{background:#15171C;color:#F2EFE8;border-color:#15171C}
@@ -61,9 +65,9 @@
 .pp-all h2{font-size:clamp(30px,3.2vw,44px);line-height:1.08}
 .pp-all h2 em{font-style:normal;color:#C21F34}
 .pp-feats{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.pp-feats li{display:flex;gap:12px;align-items:center;padding:16px 18px;border:1px solid #E2DCCF;border-radius:14px;background:#FCFAF6;font-size:15.5px;line-height:1.35;
+.pp-feats li{display:flex;gap:12px;align-items:flex-start;padding:16px 18px;border:1px solid #E2DCCF;border-radius:14px;background:#FCFAF6;font-size:15.5px;line-height:1.35;
   opacity:0;transform:translateY(12px);transition:opacity .55s var(--eo,cubic-bezier(.23,1,.32,1)),transform .55s cubic-bezier(.23,1,.32,1),border-color .25s}
-.pp-feats li i{flex:none;width:26px;height:26px;border-radius:8px;background:#15171C;display:grid;place-items:center}
+.pp-feats li i{flex:none;margin-top:-2px;width:26px;height:26px;border-radius:8px;background:#15171C;display:grid;place-items:center}
 .pp-feats li i::after{content:"";width:9px;height:5px;border-left:2px solid #F2EFE8;border-bottom:2px solid #F2EFE8;transform:translateY(-1px) rotate(-45deg)}
 .pp-feats.in li{opacity:1;transform:none}
 @media (hover:hover) and (pointer:fine){.pp-feats li:hover{border-color:#15171C}}
