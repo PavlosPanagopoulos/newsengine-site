@@ -548,10 +548,17 @@
   .hero-grid .app{grid-template-columns:52px minmax(0,1fr)}
   .hero-grid .app-menu button,.hero-grid .app-menu span,.hero-grid .app-menu span.app-static{font-size:0;justify-content:center;padding:9px 0}
 }
-/* 22/12/2026: τίτλος ως 82px και πλάτος όσο το μενού, όπως στην αρχή· μην ξαναφαρδύνει. */
-/* αγγλικά: «without the rush.» είναι φαρδύτερο από κάθε ελληνική φράση και θα έμπαινε στην οθόνη δεξιά */
-@media (min-width:981px){html[lang=en] .hero h1{font-size:clamp(46px,5.4vw,72px)}}
-@media (min-width:1228px){html[lang=en] .hero-grid .app{grid-template-columns:156px minmax(0,1fr)}}
+/* 22/12/2026 (Παύλος: «το animation στο hero είναι υπερβολικά μικρό, double it»): διπλάσια οθόνη
+   εφαρμογής, κείμενο αριστερά, τίτλος ως 82px. Το zoom μεγαλώνει και τα γράμματα της εφαρμογής. */
+@media (min-width:981px){
+  .hero{padding-top:76px;padding-bottom:76px}
+  .hero .wrap.hero-grid{max-width:min(1780px,calc(100vw - 32px));grid-template-columns:min(30vw,576px) minmax(0,1fr);gap:min(2.4vw,44px)}
+  .hero .hero-grid h1{font-size:clamp(40px,4.27vw,82px)}
+  html[lang=en] .hero .hero-grid h1{font-size:clamp(36px,3.75vw,72px)}
+  .hero-grid .app{--z:1;zoom:var(--z);height:calc(clamp(560px,100vh - 200px,760px) / var(--z))}
+}
+@media (min-width:1360px){.hero-grid .app{--z:1.12}}
+@media (min-width:1640px){.hero-grid .app{--z:1.25}}
 /* σε μικρό laptop το μενού της εφαρμογής έχει μόνο εικονίδια, για να χωρά όλο το προσχέδιο */
 @media (min-width:981px) and (max-width:1227px){
   .hero-grid .app{grid-template-columns:52px minmax(0,1fr)}
