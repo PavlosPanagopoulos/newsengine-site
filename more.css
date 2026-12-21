@@ -336,7 +336,7 @@
 .ra-top b{font-weight:500;font-size:19px;line-height:1.2}
 .ra-who{display:flex}
 .ra-who i{font-style:normal;font-size:12px;font-weight:600;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#FFF;border:2px solid #FFF;margin-left:-6px}
-.w0{background:#1D3A8A}.w1{background:#8A5A12}.w2{background:#55585F}
+.ra-who .w0{background:#1D3A8A}.ra-who .w1{background:#8A5A12}.ra-who .w2{background:#55585F}
 .ra-body{padding:14px;display:flex;flex-direction:column;gap:12px;height:calc(100% - 64px)}
 .ra-gaps,.ra-list{position:relative;background:#FFF;border:1px solid #E7E4DD;border-radius:10px;overflow:hidden}
 .ra-gaps{flex:none;transition:border-color .4s,box-shadow .4s}
