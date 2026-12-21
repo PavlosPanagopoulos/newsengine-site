@@ -512,9 +512,9 @@
   #panel.swap>*,.app-menu button.on::before,.app-menu .n.bump,.a-dl:has(.a-st.writing),.a-st.pop,.a-dv.fresh>*,.a-dv.fresh h5,.a-dv .a-note{animation:none!important}
 }
 /* ---------- το hero όπως πριν (Παύλος, 19/12): κείμενο αριστερά, η εφαρμογή δεξιά ---------- */
-@media (min-width:981px){.hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:56px;align-items:center}}
+@media (min-width:981px){.hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}}
 .hero-grid .lede{margin-top:28px}
-.hero-grid .app{grid-template-columns:178px minmax(0,1fr);height:560px;font-size:14px}
+.hero-grid .app{grid-template-columns:178px minmax(0,1fr);height:650px;font-size:14px}
 .hero-grid .app-nav{padding:14px 10px 12px}
 .hero-grid .app-logo{padding:2px 6px 10px;gap:9px}
 .hero-grid .app-logo svg{width:28px;height:28px}
@@ -541,21 +541,23 @@
 .hero-grid .a-dl,.hero-grid .a-gap{padding:13px 14px}
 .hero-grid .a-dv,.hero-grid .a-rs{padding:14px 16px 16px}
 .hero-grid .a-toast{width:min(260px,72%)}
+.hero-grid .a-dv .a-go{position:sticky;bottom:0;margin:4px -16px -16px;padding:10px 16px 14px;background:#FFF;border-radius:0 0 10px 10px}
 @media (min-width:981px){.hero{padding-bottom:96px}}
-/* πιο φαρδιά η οθόνη της εφαρμογής (Paul 21/12) */
-@media (min-width:981px){
-  .hero .wrap.hero-grid{max-width:1560px;grid-template-columns:minmax(0,.64fr) minmax(0,1.36fr);gap:44px}
-  .hero .hero-grid h1{font-size:clamp(40px,3.9vw,66px)}
-  .hero-grid .app{height:620px;grid-template-columns:210px minmax(0,1fr)}
-}
-@media (min-width:1201px){
-  .hero .wrap.hero-grid{grid-template-columns:minmax(0,.52fr) minmax(0,1.48fr);gap:36px}
-  .hero .hero-grid h1{font-size:clamp(38px,3.2vw,60px)}
-  .hero-grid .app{height:640px}
-}
 @media (max-width:980px){.hero-grid .app{grid-template-columns:200px minmax(0,1fr);height:auto}}
 @media (max-width:640px){
   .hero-grid .app{grid-template-columns:52px minmax(0,1fr)}
+  .hero-grid .app-menu button,.hero-grid .app-menu span,.hero-grid .app-menu span.app-static{font-size:0;justify-content:center;padding:9px 0}
+}
+/* 22/12/2026: τίτλος ως 82px και πλάτος όσο το μενού, όπως στην αρχή· μην ξαναφαρδύνει. */
+/* αγγλικά: «without the rush.» είναι φαρδύτερο από κάθε ελληνική φράση και θα έμπαινε στην οθόνη δεξιά */
+@media (min-width:981px){html[lang=en] .hero h1{font-size:clamp(46px,5.4vw,72px)}}
+@media (min-width:1228px){html[lang=en] .hero-grid .app{grid-template-columns:156px minmax(0,1fr)}}
+/* σε μικρό laptop το μενού της εφαρμογής έχει μόνο εικονίδια, για να χωρά όλο το προσχέδιο */
+@media (min-width:981px) and (max-width:1227px){
+  .hero-grid .app{grid-template-columns:52px minmax(0,1fr)}
+  .hero-grid .app-nav{padding:14px 6px 12px}
+  .hero-grid .app-logo{justify-content:center;padding:2px 0 10px}
+  .hero-grid .app-logo span,.hero-grid .app-grp,.hero-grid .app-foot,.hero-grid .app-menu .n{display:none}
   .hero-grid .app-menu button,.hero-grid .app-menu span,.hero-grid .app-menu span.app-static{font-size:0;justify-content:center;padding:9px 0}
 }
 
